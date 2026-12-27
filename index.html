@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    /* 3 Tema Gradien Khusus Tema Clean (Urutan: Apricot, Lavender, Terracotta) */
+    /* 3 Tema Gradien Khusus Tema Clean (Urutan: Apricot, Lavender, Sky) */
     :root {
       /* Default: Apricot & Champagne Cream Gradient */
       --outer-bg: linear-gradient(155deg, #f6eadf 0%, #ebd6c3 52%, #dfc3a9 100%);
@@ -26,8 +26,8 @@
       --ink: #2f2319;
       --muted: #6d5746;
       --paper: #fffdfa;
-      --ok: #7d9674;
-      --no: #b87a5e;
+      --ok: var(--accent);
+      --no: var(--gold);
     }
 
     body[data-theme="lavender-mist"] {
@@ -46,28 +46,28 @@
       --ink: #272133;
       --muted: #5d5370;
       --paper: #fdfcff;
-      --ok: #778f82;
-      --no: #997ea8;
+      --ok: var(--accent);
+      --no: var(--gold);
     }
 
-    body[data-theme="terracotta-sand"] {
-      --outer-bg: linear-gradient(155deg, #efe5dc 0%, #dfd1c4 52%, #d2c2b3 100%);
-      --frame-bg: linear-gradient(180deg, #fbf7f3 0%, #f5ece3 52%, #ede0d3 100%);
-      --card-bg: linear-gradient(165deg, #ffffff 0%, #fcf7f2 60%, #f6ece2 100%);
-      --soft-box: linear-gradient(145deg, #f8f0e8 0%, #efe3d6 100%);
-      --accent: #8c5342;
-      --accent-dark: #693b2d;
-      --accent-soft: rgba(140, 83, 66, 0.22);
-      --gold: #c49a6c;
-      --leaf-main: #869682;
-      --leaf-soft: #b2bfb0;
-      --petal-main: #faece6;
-      --petal-tint: #e7c6b9;
-      --ink: #2d221e;
-      --muted: #69564f;
-      --paper: #fffdfb;
-      --ok: #7f917c;
-      --no: #a86f5b;
+    body[data-theme="sky-breeze"] {
+      --outer-bg: linear-gradient(155deg, #e5eff6 0%, #d1e2ee 52%, #bdd5e6 100%);
+      --frame-bg: linear-gradient(180deg, #f8fbfe 0%, #ecf4fa 52%, #dfecf6 100%);
+      --card-bg: linear-gradient(165deg, #ffffff 0%, #f9fcff 60%, #edf5fb 100%);
+      --soft-box: linear-gradient(145deg, #edf5fb 0%, #dfecf6 100%);
+      --accent: #486f8c;
+      --accent-dark: #325066;
+      --accent-soft: rgba(72, 111, 140, 0.22);
+      --gold: #96b7cf;
+      --leaf-main: #6a8d7e;
+      --leaf-soft: #9eb9ad;
+      --petal-main: #edf5fb;
+      --petal-tint: #cce0ef;
+      --ink: #1d2933;
+      --muted: #496073;
+      --paper: #fcfefe;
+      --ok: var(--accent);
+      --no: var(--gold);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -167,6 +167,70 @@
       }
     }
 
+        /* Loading screen putih dengan 3 kupu-kupu bergerak kecil-kecil berjejer */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .page-loader.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .butterfly-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .butterfly-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+      transform-origin: center;
+      animation: bfFloat 1.5s ease-in-out infinite;
+    }
+    .butterfly-icon:nth-child(2) {
+      animation-delay: 0.22s;
+    }
+    .butterfly-icon:nth-child(3) {
+      animation-delay: 0.44s;
+    }
+    .bf-wing-left {
+      transform-origin: 12px 12px;
+      animation: wingFlapLeft 0.55s ease-in-out infinite alternate;
+    }
+    .bf-wing-right {
+      transform-origin: 12px 12px;
+      animation: wingFlapRight 0.55s ease-in-out infinite alternate;
+    }
+    @keyframes bfFloat {
+      0%, 100% { transform: translateY(0px) scale(0.96); opacity: 0.8; }
+      50% { transform: translateY(-6px) scale(1.05); opacity: 1; }
+    }
+    @keyframes wingFlapLeft {
+      0% { transform: scaleX(1); }
+      100% { transform: scaleX(0.45); }
+    }
+    @keyframes wingFlapRight {
+      0% { transform: scaleX(1); }
+      100% { transform: scaleX(0.45); }
+    }
+    .loader-text {
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
     /* Cover pembuka */
     .cover {
       position: fixed;
@@ -223,7 +287,7 @@
       color: var(--accent);
     }
 
-    /* Pemilih 3 Tema Gradien (Urutan: Apricot, Lavender, Terracotta) */
+    /* Pemilih 3 Tema Gradien (Urutan: Apricot, Lavender, Sky) */
     .theme-switcher {
       display: flex;
       gap: 6px;
@@ -367,9 +431,9 @@
     }
     .couple-photo-wrap {
       position: relative;
-      width: 212px;
-      height: 256px;
-      margin: 0 auto 14px;
+      width: 186px;
+      height: 232px;
+      margin: 0 auto 18px;
       display: grid;
       place-items: center;
     }
@@ -379,10 +443,10 @@
       bottom: -14px;
       transform: translateX(-50%);
       width: 204px;
-      height: 82px;
+      height: 76px;
       pointer-events: none;
       z-index: 4;
-      opacity: 0.92;
+      opacity: 0.96;
     }
 
     .verse-box {
@@ -546,6 +610,7 @@
       font-weight: 600;
       border: 1px solid var(--accent-soft);
       box-shadow: 0 4px 12px rgba(45, 34, 30, 0.05);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
       transition: background 0.35s ease, color 0.35s ease;
     }
     .stat-ok { background: var(--ok); color: var(--paper); }
@@ -634,47 +699,81 @@
   </style>
 </head>
 <body data-theme="apricot-champagne">
+  <!-- Loading Screen Putih + 3 Kupu-Kupu -->
+  <div class="page-loader" id="pageLoader" aria-label="Memuat undangan">
+    <div class="butterfly-row" aria-hidden="true">
+      <svg class="butterfly-icon" viewBox="0 0 24 24" fill="currentColor">
+        <g class="bf-wing-left">
+          <path d="M12 12 C9 5, 2 4, 2 9.5 C2 12.5, 6 13.5, 11.5 12.5 Z" opacity="0.9"/>
+          <path d="M11.5 13 C7 14, 4 17.5, 6.5 19.5 C8.5 21, 11.5 18, 12 13.5 Z" opacity="0.72"/>
+        </g>
+        <g class="bf-wing-right">
+          <path d="M12 12 C15 5, 22 4, 22 9.5 C22 12.5, 18 13.5, 12.5 12.5 Z" opacity="0.9"/>
+          <path d="M12.5 13 C17 14, 20 17.5, 17.5 19.5 C15.5 21, 12.5 18, 12 13.5 Z" opacity="0.72"/>
+        </g>
+        <rect x="11.3" y="8" width="1.4" height="8" rx="0.7" />
+      </svg>
+      <svg class="butterfly-icon" viewBox="0 0 24 24" fill="currentColor">
+        <g class="bf-wing-left">
+          <path d="M12 12 C9 5, 2 4, 2 9.5 C2 12.5, 6 13.5, 11.5 12.5 Z" opacity="0.9"/>
+          <path d="M11.5 13 C7 14, 4 17.5, 6.5 19.5 C8.5 21, 11.5 18, 12 13.5 Z" opacity="0.72"/>
+        </g>
+        <g class="bf-wing-right">
+          <path d="M12 12 C15 5, 22 4, 22 9.5 C22 12.5, 18 13.5, 12.5 12.5 Z" opacity="0.9"/>
+          <path d="M12.5 13 C17 14, 20 17.5, 17.5 19.5 C15.5 21, 12.5 18, 12 13.5 Z" opacity="0.72"/>
+        </g>
+        <rect x="11.3" y="8" width="1.4" height="8" rx="0.7" />
+      </svg>
+      <svg class="butterfly-icon" viewBox="0 0 24 24" fill="currentColor">
+        <g class="bf-wing-left">
+          <path d="M12 12 C9 5, 2 4, 2 9.5 C2 12.5, 6 13.5, 11.5 12.5 Z" opacity="0.9"/>
+          <path d="M11.5 13 C7 14, 4 17.5, 6.5 19.5 C8.5 21, 11.5 18, 12 13.5 Z" opacity="0.72"/>
+        </g>
+        <g class="bf-wing-right">
+          <path d="M12 12 C15 5, 22 4, 22 9.5 C22 12.5, 18 13.5, 12.5 12.5 Z" opacity="0.9"/>
+          <path d="M12.5 13 C17 14, 20 17.5, 17.5 19.5 C15.5 21, 12.5 18, 12 13.5 Z" opacity="0.72"/>
+        </g>
+        <rect x="11.3" y="8" width="1.4" height="8" rx="0.7" />
+      </svg>
+    </div>
+    <div class="loader-text">Memuat Undangan...</div>
+  </div>
+
   <audio id="bgMusic" src="lp.mp3" preload="metadata" loop></audio>
 
   <!-- Hiasan Line-Art Bunga & Daun di Bagian Bawah Bingkai Foto Mempelai -->
   <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
     <defs>
       <g id="bottom-sketch-floral" fill="none" stroke="var(--ink)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
-        <!-- Bunga sketsa kiri bawah -->
-        <g transform="translate(34, 52)">
-          <ellipse cx="0" cy="-13" rx="6.5" ry="11" transform="rotate(-10 0 -13)" fill="var(--petal-main)" opacity="0.75"/>
-          <ellipse cx="12" cy="-4" rx="11" ry="6.5" transform="rotate(15 12 -4)" fill="var(--petal-tint)" opacity="0.65"/>
-          <ellipse cx="8" cy="11" rx="6.5" ry="11" transform="rotate(35 8 11)" fill="var(--petal-main)" opacity="0.75"/>
-          <ellipse cx="-8" cy="11" rx="11" ry="6.5" transform="rotate(-35 -8 11)" fill="var(--petal-tint)" opacity="0.65"/>
-          <ellipse cx="-12" cy="-4" rx="6.5" ry="11" transform="rotate(-70 -12 -4)" fill="var(--petal-main)" opacity="0.75"/>
-          <circle cx="0" cy="0" r="5.5" fill="var(--paper)"/>
-          <circle cx="0" cy="0" r="2.2" fill="var(--ink)" stroke="none"/>
-          <!-- Garis kelopak detail -->
-          <path d="M0 -4 L0 -18 M4 -2 L16 -8 M3 3 L11 15 M-3 3 L-11 15 M-4 -2 L-16 -8"/>
-        </g>
-
-        <!-- Daun & ranting kiri -->
-        <path d="M12 36 Q8 22 4 14 M8 24 L2 21 M10 29 L4 28"/>
-        <path d="M46 66 Q58 64 68 58 M54 65 L58 71 M61 62 L65 67"/>
-        <path d="M16 66 Q24 72 34 72" stroke="var(--leaf-main)" stroke-width="1.4"/>
-
-        <!-- Bunga sketsa kanan bawah -->
-        <g transform="translate(154, 48) scale(0.92)">
-          <ellipse cx="0" cy="-13" rx="6.5" ry="11" fill="var(--petal-tint)" opacity="0.7"/>
-          <ellipse cx="12" cy="-4" rx="11" ry="6.5" fill="var(--petal-main)" opacity="0.75"/>
-          <ellipse cx="8" cy="11" rx="6.5" ry="11" fill="var(--petal-tint)" opacity="0.7"/>
-          <ellipse cx="-8" cy="11" rx="11" ry="6.5" fill="var(--petal-main)" opacity="0.75"/>
-          <ellipse cx="-12" cy="-4" rx="6.5" ry="11" fill="var(--petal-tint)" opacity="0.7"/>
+        <!-- Bunga di sudut bawah kiri bingkai -->
+        <g transform="translate(14, 48)">
+          <ellipse cx="0" cy="-12" rx="6" ry="10" transform="rotate(-10 0 -12)" fill="var(--petal-main)" opacity="0.8"/>
+          <ellipse cx="11" cy="-4" rx="10" ry="6" transform="rotate(15 11 -4)" fill="var(--petal-tint)" opacity="0.7"/>
+          <ellipse cx="7" cy="10" rx="6" ry="10" transform="rotate(35 7 10)" fill="var(--petal-main)" opacity="0.8"/>
+          <ellipse cx="-7" cy="10" rx="10" ry="6" transform="rotate(-35 -7 10)" fill="var(--petal-tint)" opacity="0.7"/>
+          <ellipse cx="-11" cy="-4" rx="6" ry="10" transform="rotate(-70 -11 -4)" fill="var(--petal-main)" opacity="0.8"/>
           <circle cx="0" cy="0" r="5" fill="var(--paper)"/>
-          <path d="M0 -4 L0 -18 M4 -2 L16 -8 M3 3 L11 15 M-3 3 L-11 15 M-4 -2 L-16 -8"/>
+          <circle cx="0" cy="0" r="2" fill="var(--ink)" stroke="none"/>
+          <path d="M0 -4 L0 -16 M4 -2 L15 -7 M3 3 L10 14 M-3 3 L-10 14 M-4 -2 L-15 -7"/>
         </g>
+        <path d="M4 34 Q1 20 -2 12 M2 22 L-4 19 M3 27 L-3 26"/>
+        <path d="M26 60 Q38 62 48 58 M34 61 L38 67 M41 59 L45 64" stroke="var(--leaf-main)" stroke-width="1.35"/>
 
-        <!-- Tangkai daun kanan -->
-        <path d="M172 36 Q178 20 182 10"/>
-        <path d="M175 26 Q170 22 167 24 Q171 28 175 26 Z" fill="var(--leaf-soft)" opacity="0.7"/>
-        <path d="M177 20 Q183 16 186 18 Q182 22 177 20 Z" fill="var(--leaf-soft)" opacity="0.7"/>
-        <path d="M179 14 Q174 10 171 12 Q175 16 179 14 Z" fill="var(--leaf-soft)" opacity="0.7"/>
-        <path d="M138 66 Q124 68 112 64 M128 67 L123 73 M120 66 L116 71"/>
+        <!-- Bunga di sudut bawah kanan bingkai -->
+        <g transform="translate(182, 48) scale(0.95)">
+          <ellipse cx="0" cy="-12" rx="6" ry="10" fill="var(--petal-tint)" opacity="0.75"/>
+          <ellipse cx="11" cy="-4" rx="10" ry="6" fill="var(--petal-main)" opacity="0.8"/>
+          <ellipse cx="7" cy="10" rx="6" ry="10" fill="var(--petal-tint)" opacity="0.75"/>
+          <ellipse cx="-7" cy="10" rx="10" ry="6" fill="var(--petal-main)" opacity="0.8"/>
+          <ellipse cx="-11" cy="-4" rx="6" ry="10" fill="var(--petal-tint)" opacity="0.75"/>
+          <circle cx="0" cy="0" r="4.8" fill="var(--paper)"/>
+          <circle cx="0" cy="0" r="1.9" fill="var(--ink)" stroke="none"/>
+          <path d="M0 -4 L0 -16 M4 -2 L15 -7 M3 3 L10 14 M-3 3 L-10 14 M-4 -2 L-15 -7"/>
+        </g>
+        <path d="M191 34 Q195 20 198 11"/>
+        <path d="M193 24 Q188 20 185 22 Q189 26 193 24 Z" fill="var(--leaf-soft)" opacity="0.75"/>
+        <path d="M195 18 Q200 14 203 16 Q199 20 195 18 Z" fill="var(--leaf-soft)" opacity="0.75"/>
+        <path d="M170 60 Q158 62 148 58 M162 61 L158 67 M155 59 L151 64" stroke="var(--leaf-main)" stroke-width="1.35"/>
       </g>
     </defs>
   </svg>
@@ -706,19 +805,6 @@
     <!-- HERO -->
     <header id="sec-hero">
       <div class="inner-card anim" style="text-align:center;">
-        <!-- Urutan Warna: Apricot, Lavender, Terracotta -->
-        <div class="theme-switcher" role="group" aria-label="Pilihan warna gradasi tema clean">
-          <button type="button" class="theme-dot active" data-theme-choice="apricot-champagne">
-            <span class="swatch" style="background:linear-gradient(135deg,#faefe4,#9a6238);"></span>Apricot
-          </button>
-          <button type="button" class="theme-dot" data-theme-choice="lavender-mist">
-            <span class="swatch" style="background:linear-gradient(135deg,#f2eefb,#685685);"></span>Lavender
-          </button>
-          <button type="button" class="theme-dot" data-theme-choice="terracotta-sand">
-            <span class="swatch" style="background:linear-gradient(135deg,#f5ece3,#8c5342);"></span>Terracotta
-          </button>
-        </div>
-
         <div class="hero-photo"><img src="foto-1.jpg" alt="Sang Zhi & Duan Jiaxu" /></div>
 
         <!-- Emot Love di bawah gambar paling atas -->
@@ -741,7 +827,7 @@
         <div style="text-align:center; margin-bottom:26px;">
           <div class="couple-photo-wrap">
             <div class="floral-photo-frame"><img src="sang-zhi.jpg" alt="Sang Zhi" /></div>
-            <svg class="bottom-floral-overlay" viewBox="0 0 196 80" aria-hidden="true">
+            <svg class="bottom-floral-overlay" viewBox="0 0 196 76" aria-hidden="true">
               <use href="#bottom-sketch-floral" />
             </svg>
           </div>
@@ -754,7 +840,7 @@
         <div style="text-align:center;">
           <div class="couple-photo-wrap">
             <div class="floral-photo-frame"><img src="duan-jiaxu.jpg" alt="Duan Jiaxu" /></div>
-            <svg class="bottom-floral-overlay" viewBox="0 0 196 80" aria-hidden="true">
+            <svg class="bottom-floral-overlay" viewBox="0 0 196 76" aria-hidden="true">
               <use href="#bottom-sketch-floral" />
             </svg>
           </div>
@@ -929,9 +1015,17 @@
     }
 
     const themeBtns = document.querySelectorAll(".theme-dot");
+    const themeAliases = {
+      "apricot": "apricot-champagne",
+      "apricot-champagne": "apricot-champagne",
+      "lavender": "lavender-mist",
+      "lavender-mist": "lavender-mist",
+      "sky": "sky-breeze",
+      "sky-breeze": "sky-breeze"
+    };
     const applyTheme = (name) => {
-      const valid = ["apricot-champagne", "lavender-mist", "terracotta-sand"];
-      const chosen = valid.includes(name) ? name : "apricot-champagne";
+      const key = (name || "").trim().toLowerCase();
+      const chosen = themeAliases[key] || "apricot-champagne";
       document.body.setAttribute("data-theme", chosen);
       themeBtns.forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.themeChoice === chosen);
@@ -1052,7 +1146,202 @@
       });
     });
 
-    let hadir = 1, absen = 0;
+
+    // === SINKRONISASI DATA GOOGLE SPREADSHEET (ID: 1MT1akgH8Qk-1wSJhFbxLLWDdfDcD97jFcqSHLpP_6NQ) ===
+    const SHEET_ID = "1MT1akgH8Qk-1wSJhFbxLLWDdfDcD97jFcqSHLpP_6NQ";
+    const SHEET_GID = "1467122320";
+
+    // Ubah link Google Drive (open?id=... atau /file/d/.../view) menjadi link gambar langsung
+    const toDriveImgUrl = (url) => {
+      if (!url) return "";
+      const s = String(url).trim();
+      const idMatch = s.match(/[?&]id=([a-zA-Z0-9_-]+)/) || s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (idMatch && idMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${idMatch[1]}&sz=w1000`;
+      }
+      return s;
+    };
+
+    // Parsing sederhana untuk ?wedding=nama-pasangan=Tamu+Undangan atau ?wedding=...&to=...
+    const getWeddingAndGuest = () => {
+      let weddingSlug = (params.get("wedding") || "").trim();
+      let guest = (params.get("to") || "").trim();
+      if (weddingSlug.includes("=")) {
+        const parts = weddingSlug.split("=");
+        weddingSlug = parts[0].trim();
+        if (!guest && parts[1]) guest = decodeURIComponent(parts[1].replace(/\+/g, " ")).trim();
+      }
+      return { weddingSlug: weddingSlug.toLowerCase(), guest };
+    };
+
+    // Mapping judul lagu di kolom "Musik Latar Belakang" ke file mp3
+    const musicMap = {
+      "jalaring tresna": "jalaring-tresna.mp3",
+      "sampai jadi debu": "sampai-jadi-debu.mp3",
+      "birds call your name": "birds-call-your-name.mp3",
+      "marry you": "marry-you.mp3",
+      "beautiful in white": "beautiful-in-white.mp3",
+      "menua bersama": "menua-bersama.mp3"
+    };
+
+    const hideLoader = () => {
+      const loader = document.getElementById("pageLoader");
+      if (loader) loader.classList.add("hide");
+    };
+
+    // Jalankan loader minimal sebentar lalu load data dari spreadsheet
+    async function loadSpreadsheetData() {
+      const { weddingSlug, guest } = getWeddingAndGuest();
+      if (guest) {
+        document.getElementById("guestName").textContent = guest;
+        document.getElementById("wName").value = guest;
+      }
+
+      if (!weddingSlug) {
+        setTimeout(hideLoader, 750);
+        return;
+      }
+
+      try {
+        const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=${SHEET_GID}`;
+        const res = await fetch(url);
+        const text = await res.text();
+        const jsonStr = text.substring(text.indexOf("{"), text.lastIndexOf("}") + 1);
+        const data = JSON.parse(jsonStr);
+        const rows = (data.table && data.table.rows) ? data.table.rows : [];
+
+        // Cari baris yang kolom AE (index 30: "Wedding") cocok dengan weddingSlug
+        const val = (row, idx) => (row.c && row.c[idx] && row.c[idx].v != null) ? String(row.c[idx].v).trim() : "";
+        const matched = rows.find((r) => val(r, 30).toLowerCase() === weddingSlug);
+
+        if (matched) {
+          const coverTitle = val(matched, 5);   // F: Nama Tampilan di cover
+          const brideName  = val(matched, 6);   // G: Nama lengkap mempelai wanita
+          const bridePar   = val(matched, 7);   // H: Orang tua wanita
+          const groomName  = val(matched, 8);   // I: Nama lengkap mempelai pria
+          const groomPar   = val(matched, 9);   // J: Orang tua pria
+          const wedDate    = val(matched, 10);  // K: Tanggal Pernikahan
+          const akadDet    = val(matched, 11);  // L: Detail Akad
+          const resepDet   = val(matched, 12);  // M: Detail Resepsi
+          const addr1      = val(matched, 13);  // N: Alamat Lokasi
+          const map1       = val(matched, 14);  // O: Link Google Maps
+          const fotoCover  = toDriveImgUrl(val(matched, 17)); // R: Foto Cover
+          const fotoBride  = toDriveImgUrl(val(matched, 18)); // S: Foto Mempelai Wanita
+          const fotoGroom  = toDriveImgUrl(val(matched, 19)); // T: Foto Mempelai Pria
+          const galRaw     = val(matched, 20);  // U: Foto Galeri (5 foto dipisah koma)
+          const bank1      = val(matched, 21);  // V: Rekening 1
+          const bank2      = val(matched, 22);  // W: Rekening 2
+          const giftAddr   = val(matched, 23);  // X: Alamat Kirim Kado
+          const story1     = val(matched, 24);  // Y: Awal pertemuan
+          const story2     = val(matched, 25);  // Z: Perjalanan bersama
+          const story3     = val(matched, 26);  // AA: Komitmen
+          const musicName  = val(matched, 27).toLowerCase(); // AB: Musik Latar Belakang
+          const warna      = val(matched, 29).toLowerCase(); // AD: Warna (apricot / lavender / terracotta)
+
+          if (warna) applyTheme(warna);
+
+          // Terapkan foto-foto dari Google Drive
+          if (fotoCover) {
+            document.querySelectorAll(".cover-card img, .hero-photo img").forEach((img) => { img.src = fotoCover; });
+          }
+          if (fotoBride) {
+            const bImg = document.querySelector('#sec-couple img[alt="Sang Zhi"]');
+            if (bImg) bImg.src = fotoBride;
+          }
+          if (fotoGroom) {
+            const gImg = document.querySelector('#sec-couple img[alt="Duan Jiaxu"]');
+            if (gImg) gImg.src = fotoGroom;
+          }
+          if (galRaw) {
+            const gUrls = galRaw.split(",").map((u) => toDriveImgUrl(u)).filter(Boolean);
+            const galImgs = document.querySelectorAll(".gal-grid img");
+            gUrls.forEach((u, i) => { if (galImgs[i]) galImgs[i].src = u; });
+            if (gUrls[0]) {
+              const stImg = document.querySelector(".story-photo img");
+              if (stImg) stImg.src = gUrls[0];
+            }
+            if (gUrls[1]) {
+              const clImg = document.querySelector(".closing-photo img");
+              if (clImg) clImg.src = gUrls[1];
+            }
+          }
+
+          // Terapkan musik latar belakang sesuai kolom AB
+          if (musicName) {
+            const audioEl = document.getElementById("bgMusic");
+            if (musicMap[musicName]) {
+              audioEl.src = musicMap[musicName];
+            } else if (musicName.startsWith("http") || musicName.endsWith(".mp3")) {
+              audioEl.src = val(matched, 27);
+            }
+          }
+
+          // Terapkan teks nama, orang tua, jadwal, lokasi, cerita & kado
+          if (coverTitle) {
+            document.title = `The Wedding Of ${coverTitle} — Clean Theme`;
+            document.querySelectorAll("h1.script, #sec-closing h3.script").forEach((el) => { el.textContent = coverTitle; });
+          }
+          const coupleH3 = document.querySelectorAll("#sec-couple h3.script");
+          const coupleP  = document.querySelectorAll("#sec-couple p.muted");
+          if (brideName && coupleH3[0]) coupleH3[0].textContent = brideName;
+          if (bridePar  && coupleP[0])  coupleP[0].textContent  = "Putri dari " + bridePar;
+          if (groomName && coupleH3[1]) coupleH3[1].textContent = groomName;
+          if (groomPar  && coupleP[1])  coupleP[1].textContent  = "Putra dari " + groomPar;
+
+          if (wedDate) {
+            document.querySelectorAll("#sec-hero p.muted, .cover-card .muted").forEach((el) => {
+              if (el.textContent.includes("2027")) el.textContent = wedDate;
+            });
+          }
+
+          const eventCards = document.querySelectorAll(".event-brown");
+          if (eventCards[0] && akadDet) {
+            const ps = eventCards[0].querySelectorAll("p");
+            if (ps[0]) ps[0].textContent = akadDet;
+            if (ps[1]) ps[1].textContent = addr1 || "";
+          }
+          if (eventCards[1] && resepDet) {
+            const ps = eventCards[1].querySelectorAll("p");
+            if (ps[0]) ps[0].textContent = resepDet;
+            if (ps[1]) ps[1].textContent = addr1 || "";
+          }
+          if (map1) {
+            const mapLink = document.querySelector(".map-card a.pill-btn");
+            if (mapLink) mapLink.href = map1;
+          }
+
+          const storyPs = document.querySelectorAll(".timeline-item p.muted");
+          if (story1 && storyPs[0]) storyPs[0].textContent = story1;
+          if (story2 && storyPs[1]) storyPs[1].textContent = story2;
+          if (story3 && storyPs[2]) storyPs[2].textContent = story3;
+
+          const atmCards = document.querySelectorAll(".atm-card");
+          if (bank1 && atmCards[0]) {
+            const numEl = atmCards[0].querySelector("div[style*='font-size:17px']");
+            const btnEl = atmCards[0].querySelector(".copyBtn");
+            if (numEl) numEl.textContent = bank1;
+            if (btnEl) btnEl.dataset.copy = bank1;
+          }
+          if (bank2 && atmCards[1]) {
+            const numEl = atmCards[1].querySelector("div[style*='font-size:17px']");
+            const btnEl = atmCards[1].querySelector(".copyBtn");
+            if (numEl) numEl.textContent = bank2;
+            if (btnEl) btnEl.dataset.copy = bank2;
+          }
+          if (giftAddr) {
+            const gEl = document.querySelector(".gift-address p.muted");
+            if (gEl) gEl.textContent = giftAddr;
+          }
+        }
+      } catch (err) {
+        console.warn("Gagal memuat data spreadsheet:", err);
+      } finally {
+        setTimeout(hideLoader, 500);
+      }
+    }
+    loadSpreadsheetData();
+
+        let hadir = 1, absen = 0;
     wishForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const status = wStatus.value;

@@ -882,6 +882,27 @@
     h1, h2, h3, h4, strong, b {
       color: var(--ink);
     }
+    .event-brown,
+    .event-brown h1,
+    .event-brown h2,
+    .event-brown h3,
+    .event-brown h4,
+    .event-brown p,
+    .event-brown div,
+    .event-brown strong,
+    .event-brown b {
+      color: var(--paper) !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+    }
+    .cd-box,
+    .cd-box b,
+    .cd-box span,
+    .ribbon-banner,
+    .ribbon-banner h1,
+    .ribbon-banner h2,
+    .ribbon-banner h3 {
+      color: var(--paper) !important;
+    }
     .inner-card h1, .inner-card h2, .inner-card h3,
     .cover-card h1, .cover-card h2, .cover-card h3 {
       color: var(--accent);
@@ -1053,10 +1074,7 @@
         <h1 class="script" style="font-size:50px; color:var(--accent); line-height:1.06;">Sang Zhi &amp; Duan Jiaxu</h1>
         <p class="muted" style="margin-top:6px;">Jumat, 01 Januari 2027</p>
         <a class="pill-btn" href="#sec-event" style="margin-top:14px;">Save The Date</a>
-        <div class="theme-detail-box" id="themeDetailBox">
-          <strong id="themeDetailTitle">Tema Warna: Sage</strong>
-          <span id="themeDetailDesc">Hijau keabu-abuan yang kalem dan alami.</span>
-        </div>
+
       </div>
     </header>
 
@@ -1290,11 +1308,7 @@
       themeBtns.forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.themeChoice === chosen);
       });
-      const meta = themeMeta[chosen] || themeMeta.sage;
-      const titleEl = document.getElementById("themeDetailTitle");
-      const descEl = document.getElementById("themeDetailDesc");
-      if (titleEl) titleEl.textContent = "Tema Warna: " + meta.label;
-      if (descEl) descEl.textContent = meta.desc;
+
     };
 
     const urlTheme = (params.get("tema") || "").trim().toLowerCase();
@@ -1641,69 +1655,7 @@
       }
     }
 
-    // Penyesuaian otomatis ukuran teks satu baris: hanya perkecil jika kepanjangan/meluber, yang sudah muat dibiarkan tetap
-    const singleLineSelectors = [
-      ".cover-card h1.script",
-      ".cover-card .muted",
-      "#guestName",
-      "#sec-hero h1.script",
-      "#sec-hero p.muted",
-      "#sec-couple h3.script",
-      "#sec-couple p.muted",
-      "#akadCard h3.script",
-      "#akadCard .ev-time",
-      "#akadCard .ev-addr",
-      "#resepsiCard h3.script",
-      "#resepsiCard .ev-time",
-      "#resepsiCard .ev-addr",
-      ".atm-card div[style*='font-size:17px']",
-      ".atm-card .muted",
-      ".gift-address p.muted",
-      "#sec-closing h3.script",
-      ".bottom-nav a"
-    ];
-
-    const fitSingleLineText = () => {
-      document.querySelectorAll(singleLineSelectors.join(",")).forEach((el) => {
-        if (!el || !el.textContent || !el.textContent.trim()) return;
-        const parent = el.parentElement;
-        if (!parent) return;
-
-        // Reset dulu ukuran font inline sebelumnya agar pengukuran akurat
-        if (el.dataset.origFontSize) {
-          el.style.fontSize = el.dataset.origFontSize;
-        }
-        const computedSize = parseFloat(window.getComputedStyle(el).fontSize);
-        if (!computedSize || Number.isNaN(computedSize)) return;
-        if (!el.dataset.origFontSize) {
-          el.dataset.origFontSize = computedSize + "px";
-        }
-
-        // Pastikan tidak membungkus ke baris baru untuk teks satu baris
-        const prevWhiteSpace = el.style.whiteSpace;
-        el.style.whiteSpace = "nowrap";
-
-        const maxWidth = parent.clientWidth - 4;
-        let currentSize = computedSize;
-        const minSize = 10;
-
-        // Kecilkan bertahap hanya jika teks lebih panjang dari lebar wadah
-        while (el.scrollWidth > maxWidth && currentSize > minSize) {
-          currentSize -= 0.5;
-          el.style.fontSize = currentSize + "px";
-        }
-
-        if (prevWhiteSpace) {
-          el.style.whiteSpace = prevWhiteSpace;
-        }
-      });
-    };
-
-    window.addEventListener("resize", () => fitSingleLineText(), { passive: true });
-    window.addEventListener("load", () => setTimeout(fitSingleLineText, 120));
-
-    loadSpreadsheetData().then(() => setTimeout(fitSingleLineText, 150));
-    setTimeout(fitSingleLineText, 250);
+    loadSpreadsheetData();
 
         let hadir = 1, absen = 0;
     wishForm.addEventListener("submit", (e) => {

@@ -306,8 +306,8 @@
       position: fixed;
       inset: 0;
       z-index: 95;
-      background: var(--base-dark, #09121a);
-      color: var(--ink-accent, #d4e5f4);
+      background: #000000;
+      color: #ffffff;
       display: grid;
       place-items: center;
       font-size: 30px;
@@ -370,7 +370,22 @@
       pointer-events: none;
     }
     .cover-title small { display: block; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink-accent); text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
-    .cover-title h1 { font-size: 58px; line-height: 1.02; color: var(--ink-light); margin-top: 6px; text-shadow: 0 6px 20px rgba(0,0,0,0.65); }
+    .cover-title h1 {
+      font-size: 54px;
+      line-height: 0.98;
+      color: var(--ink-light);
+      margin-top: 8px;
+      text-shadow: 0 6px 20px rgba(0,0,0,0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .cover-title h1 .cov-amp {
+      font-size: 36px;
+      line-height: 0.92;
+      color: var(--ink-accent);
+    }
 
     .envelope-stage {
       width: 100%;
@@ -594,7 +609,7 @@
     <div class="cover-box" id="coverBox">
       <div class="cover-title" style="position:relative; z-index:5;">
         <small>We’re Getting Married</small>
-        <h1 class="script" id="coverTitle">Yon Jung &amp; Sonho</h1>
+        <h1 class="script" id="coverTitle"><span>Sonho</span><span class="cov-amp">&amp;</span><span>Yon Jung</span></h1>
       </div>
 
       <div class="envelope-stage" id="envelopeStage" title="Klik amplop untuk membuka">
@@ -857,24 +872,40 @@
       /(&| dan | and | with |[+/])/i.test(str) ||
       /\S+\s*-\s*\S+/.test(str);
 
-    function formatCoupleCoverTitle(coverTitle, brideName, groomName) {
-      const cleanCover = String(coverTitle || "").trim();
+    function splitCoupleThreeLines(coverTitle, brideName, groomName) {
+      const cleanCover = String(coverTitle || "").trim().replace(/ (dan|and|with) /gi, "&").replace(/\s+/g, " ");
       const groomFirst = firstWord(groomName);
       const brideFirst = firstWord(brideName);
 
       if (cleanCover && hasCoupleSeparator(cleanCover)) {
-        return cleanCover
-          .replace(/ (dan|and|with) /gi, "&")
-          .replace(/\s+/g, " ")
-          .trim();
+        const parts = cleanCover.split(/\s*&\s*/).map((p) => p.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+          return {
+            first: firstWord(parts[0]) || parts[0],
+            second: firstWord(parts[1]) || parts[1]
+          };
+        }
       }
       if (groomFirst && brideFirst) {
-        return `${groomFirst} & ${brideFirst}`;
+        return { first: groomFirst, second: brideFirst };
       }
       if (cleanCover && groomFirst && cleanCover.toLowerCase() !== groomFirst.toLowerCase()) {
-        return `${cleanCover} & ${groomFirst}`;
+        return { first: firstWord(cleanCover) || cleanCover, second: groomFirst };
       }
-      return cleanCover || "Sunjae & Imsol";
+      return {
+        first: groomFirst || firstWord(cleanCover) || "Jungkook",
+        second: brideFirst || "Lisa"
+      };
+    }
+
+    function renderThreeTierCoverTitle(el, pair) {
+      if (!el || !pair) return;
+      el.innerHTML = `<span>${escapeHtml(pair.first)}</span><span class="cov-amp">&amp;</span><span>${escapeHtml(pair.second)}</span>`;
+    }
+
+    function formatCoupleCoverTitle(coverTitle, brideName, groomName) {
+      const pair = splitCoupleThreeLines(coverTitle, brideName, groomName);
+      return `${pair.first} & ${pair.second}`;
     }
 
     // Countdown
@@ -1248,12 +1279,13 @@
         const groomNameVal = pickByHeader([/groom/, /mempelaipria/, /pria/, /pengantinpria/], 8);
         const groomParentsVal = pickByHeader([/groomparent/, /ortupria/, /orangtuapria/, /ayahibupria/, /orangtua.*pria/, /ortu.*groom/, /ayah.*ibu.*pria/, /namaorangtua.*pria/], 9);
 
-        const formattedTitle = formatCoupleCoverTitle(coverTitleVal, brideNameVal, groomNameVal);
+        const coverPair = splitCoupleThreeLines(coverTitleVal, brideNameVal, groomNameVal);
+        const formattedTitle = `${coverPair.first} & ${coverPair.second}`;
         if (formattedTitle) {
           document.title = `The Wedding Of ${formattedTitle}`;
           const ct = document.getElementById("coverTitle");
           const clt = document.getElementById("closingTitle");
-          if (ct) ct.textContent = formattedTitle;
+          if (ct) renderThreeTierCoverTitle(ct, coverPair);
           if (clt) clt.textContent = formattedTitle;
         }
         const formatParentsText = (raw, rolePrefix) => {

@@ -715,7 +715,6 @@
         <p style="font-size:17px; font-weight:600; margin-top:4px;" id="akadDateFull">Sabtu, 03 Maret 2027</p>
         <p class="muted" id="akadTime">Sabtu, 03 Maret 2027 jam 10.00</p>
         <p style="font-size:13px; margin-top:10px; font-weight:600;" id="akadVenue">Goalawa</p>
-        <p class="muted" id="akadAddress">Goalawa</p>
       </div>
 
       <div class="event-card anim-right">
@@ -723,7 +722,6 @@
         <p style="font-size:17px; font-weight:600; margin-top:4px;" id="resepsiDateFull">Sabtu, 03 Maret 2027</p>
         <p class="muted" id="resepsiTime">Sabtu, 03 Maret 2027 jam 13.00</p>
         <p style="font-size:13px; margin-top:10px; font-weight:600;" id="resepsiVenue">Goalawa</p>
-        <p class="muted" id="resepsiAddress">Goalawa</p>
       </div>
 
       <div style="text-align:center; margin:8px 0 8px; position:relative; z-index:5;" class="anim-zoom">
@@ -768,12 +766,10 @@
         <div id="giftAccounts">
           <div class="bank-card">
             <div style="font-size:19px; font-weight:600; letter-spacing:1px;">019847489</div>
-            <div class="muted">Jago · a.n. seonho</div>
             <button class="btn copyBtn" data-copy="019847489" type="button" style="margin-top:10px;">Copy</button>
           </div>
           <div class="bank-card">
             <div style="font-size:19px; font-weight:600; letter-spacing:1px;">92820101872737</div>
-            <div class="muted">Seabank · a.n. yo joung</div>
             <button class="btn copyBtn" data-copy="92820101872737" type="button" style="margin-top:10px;">Copy</button>
           </div>
         </div>
@@ -1160,7 +1156,6 @@
       container.innerHTML = banksList.map((b) => `
         <div class="bank-card">
           <div style="font-size:19px; font-weight:600; letter-spacing:1px;">${escapeHtml(b.number)}</div>
-          <div class="muted">${escapeHtml(b.label)}</div>
           <button class="btn copyBtn" data-copy="${escapeHtml(b.number)}" type="button" style="margin-top:10px;">Copy</button>
         </div>
       `).join("");
@@ -1313,7 +1308,6 @@
         const resepsiDateVal = pickByHeader([/tanggalresepsi/, /resepsi.*tanggal/, /tglresepsi/], -1);
         const resepsiTimeVal = pickByHeader([/wakturesepsi/, /jamresepsi/, /resepsi.*jam/], -1);
         const venueVal = pickByHeader([/tempat/, /venue/, /lokasi/, /gedung/, /hotel/], -1);
-        const addressVal = pickByHeader([/alamat/, /address/], -1);
 
         const weddingDateVal = pickByHeader([/tanggalpernikahan/, /tglpernikahan/, /tanggal/], -1);
         const mapVal = pickByHeader([/linkgooglemaps/, /googlemaps/, /maps/], -1);
@@ -1373,10 +1367,6 @@
         if (venueVal) {
           document.getElementById("akadVenue").textContent = venueVal;
           document.getElementById("resepsiVenue").textContent = venueVal;
-        }
-        if (addressVal) {
-          document.getElementById("akadAddress").textContent = addressVal;
-          document.getElementById("resepsiAddress").textContent = addressVal;
         }
 
         const allCells = (chosenRow.c || []).map((_, idx) => ({

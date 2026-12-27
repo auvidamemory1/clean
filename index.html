@@ -752,9 +752,9 @@
       <div class="collage" id="collageGrid">
         <img class="anim-zoom" src="https://lh3.googleusercontent.com/d/1GV2gaxPbU9oP6qfYJImL_GfYQf2Z7q38" alt="Galeri 1" />
         <img class="anim-zoom" src="https://lh3.googleusercontent.com/d/1opnxSQgDBES5LOimGCGtc7H9Wnp7FHQ4" alt="Galeri 2" />
-        <img class="anim-left" src="https://lh3.googleusercontent.com/d/1VUrUSbjDuCravv7KO8RdiQ9ylXaQHrcv" alt="Galeri 3" />
-        <img class="anim-right" src="https://lh3.googleusercontent.com/d/1AxcKC4DpsvoMBwzN9XDyT2tOXOm7MF8l" alt="Galeri 4" />
-        <img class="span2 anim-rise" src="https://lh3.googleusercontent.com/d/1xd8dLcWDrGojTqaJ7bQAIFDLgksepOrc" alt="Galeri 5" />
+        <img class="anim-zoom" src="https://lh3.googleusercontent.com/d/1VUrUSbjDuCravv7KO8RdiQ9ylXaQHrcv" alt="Galeri 3" />
+        <img class="anim-zoom" src="https://lh3.googleusercontent.com/d/1AxcKC4DpsvoMBwzN9XDyT2tOXOm7MF8l" alt="Galeri 4" />
+        <img class="span2 anim-zoom" src="https://lh3.googleusercontent.com/d/1xd8dLcWDrGojTqaJ7bQAIFDLgksepOrc" alt="Galeri 5" />
       </div>
     </section>
 
@@ -873,7 +873,10 @@
       /\S+\s*-\s*\S+/.test(str);
 
     function splitCoupleThreeLines(coverTitle, brideName, groomName) {
-      const cleanCover = String(coverTitle || "").trim().replace(/ (dan|and|with) /gi, "&").replace(/\s+/g, " ");
+      const cleanCover = String(coverTitle || "")
+        .trim()
+        .replace(/\s+(dan|and|with)\s+/gi, "&")
+        .replace(/\s+/g, " ");
       const groomFirst = firstWord(groomName);
       const brideFirst = firstWord(brideName);
 
@@ -881,20 +884,23 @@
         const parts = cleanCover.split(/\s*&\s*/).map((p) => p.trim()).filter(Boolean);
         if (parts.length >= 2) {
           return {
-            first: firstWord(parts[0]) || parts[0],
-            second: firstWord(parts[1]) || parts[1]
+            first: parts[0],
+            second: parts[1]
           };
         }
+      }
+      if (groomName && brideName) {
+        return { first: String(groomName).trim(), second: String(brideName).trim() };
       }
       if (groomFirst && brideFirst) {
         return { first: groomFirst, second: brideFirst };
       }
       if (cleanCover && groomFirst && cleanCover.toLowerCase() !== groomFirst.toLowerCase()) {
-        return { first: firstWord(cleanCover) || cleanCover, second: groomFirst };
+        return { first: cleanCover, second: groomFirst };
       }
       return {
-        first: groomFirst || firstWord(cleanCover) || "Jungkook",
-        second: brideFirst || "Lisa"
+        first: String(groomName || cleanCover || "Jungkook").trim(),
+        second: String(brideName || "Lisa").trim()
       };
     }
 
@@ -1486,6 +1492,9 @@
         const collageImgs = document.querySelectorAll("#collageGrid img");
         if (galleryUrls.length > 0 && collageImgs.length > 0) {
           collageImgs.forEach((imgEl, i) => {
+            if (!imgEl.classList.contains("anim-zoom") && !imgEl.classList.contains("anim-rise") && !imgEl.classList.contains("anim-left") && !imgEl.classList.contains("anim-right")) {
+              imgEl.classList.add("anim-zoom");
+            }
             if (galleryUrls[i]) {
               imgEl.src = galleryUrls[i];
             }

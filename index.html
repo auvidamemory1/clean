@@ -306,8 +306,8 @@
       position: fixed;
       inset: 0;
       z-index: 95;
-      background: #000000;
-      color: #ffffff;
+      background: #ffffff;
+      color: #000000;
       display: grid;
       place-items: center;
       font-size: 30px;
@@ -462,17 +462,19 @@
     section { padding: 54px 22px; }
     .title { text-align: center; font-size: 50px; color: var(--ink-accent); margin-bottom: 18px; line-height: 1.06; }
 
-    /* Efek masuk teks dan foto */
-    .anim-rise, .anim-left, .anim-right, .anim-zoom {
+    /* Efek masuk teks dan foto: kiri, kanan, atas, bawah, depan (zoom in), belakang (zoom out/depth) */
+    .anim-rise, .anim-down, .anim-left, .anim-right, .anim-zoom, .anim-back {
       opacity: 0;
-      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
       will-change: transform, opacity;
     }
-    .anim-rise { transform: translateY(36px); }
-    .anim-left { transform: translateX(-42px); }
-    .anim-right { transform: translateX(42px); }
-    .anim-zoom { transform: translateY(20px) scale(0.93); }
-    .anim-rise.in, .anim-left.in, .anim-right.in, .anim-zoom.in {
+    .anim-rise { transform: translate3d(0, 38px, 0); }
+    .anim-down { transform: translate3d(0, -38px, 0); }
+    .anim-left { transform: translate3d(-44px, 0, 0); }
+    .anim-right { transform: translate3d(44px, 0, 0); }
+    .anim-zoom { transform: translate3d(0, 14px, 0) scale(0.86); }
+    .anim-back { transform: translate3d(0, -14px, 0) scale(1.14); }
+    .anim-rise.in, .anim-down.in, .anim-left.in, .anim-right.in, .anim-zoom.in, .anim-back.in {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
     }
@@ -645,7 +647,7 @@
           </div>
         </div>
 
-        <div class="player-bar anim-rise">
+        <div class="player-bar anim-down">
           <div class="player-controls">
             <button type="button" id="prevMusic" aria-label="Restart">⏮</button>
             <button type="button" id="toggleMusic" aria-label="Play/Pause">▶</button>
@@ -654,7 +656,7 @@
           <p class="muted" style="font-size:12px;">Click on the player to listen to our song · <strong id="songLabel">menua bersama</strong></p>
         </div>
 
-        <div class="cd anim-rise">
+        <div class="cd anim-back">
           <div><b id="dDays">00</b><span>Hari</span></div>
           <div><b id="dHours">00</b><span>Jam</span></div>
           <div><b id="dMins">00</b><span>Menit</span></div>
@@ -664,12 +666,12 @@
     </header>
 
     <section id="sec-couple" class="bg-wine-velvet">
-      <div class="bismillah anim-rise">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
-      <p class="greet anim-rise">Dengan memohon rahmat &amp; ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada pernikahan:</p>
+      <div class="bismillah anim-down">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+      <p class="greet anim-left">Dengan memohon rahmat &amp; ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada pernikahan:</p>
 
       <div class="couple-row anim-left">
-        <div class="oval-photo"><img id="brideImg" src="https://lh3.googleusercontent.com/d/1eo_Ho78bB6PsRyWQKgZLVRzm05S63Efo" alt="Go yon jung" /></div>
-        <div class="couple-meta">
+        <div class="oval-photo anim-left"><img id="brideImg" src="https://lh3.googleusercontent.com/d/1eo_Ho78bB6PsRyWQKgZLVRzm05S63Efo" alt="Go yon jung" /></div>
+        <div class="couple-meta anim-right">
           <h3 class="script" id="brideName">Go yon jung</h3>
           <p class="muted" id="brideParents">Bapak ahmad dan ibu mulan</p>
         </div>
@@ -678,8 +680,8 @@
       <div class="amp script anim-zoom">&amp;</div>
 
       <div class="couple-row reverse anim-right">
-        <div class="oval-photo"><img id="groomImg" src="https://lh3.googleusercontent.com/d/1lp2TwSMTCyJWJQtVjYjxfdKdec1AeYDO" alt="Kim sonho" /></div>
-        <div class="couple-meta">
+        <div class="oval-photo anim-right"><img id="groomImg" src="https://lh3.googleusercontent.com/d/1lp2TwSMTCyJWJQtVjYjxfdKdec1AeYDO" alt="Kim sonho" /></div>
+        <div class="couple-meta anim-left">
           <h3 class="script" id="groomName">Kim sonho</h3>
           <p class="muted" id="groomParents">Bapak Dani dan Ibu Mulan</p>
         </div>
@@ -688,7 +690,7 @@
 
     <section id="sec-event" class="bg-forest-velvet">
       <h2 class="title script anim-rise">Save the Date</h2>
-      <p class="muted anim-rise" id="eventMonth" style="text-align:center; letter-spacing:3px; font-size:12px;">FEBRUARI</p>
+      <p class="muted anim-down" id="eventMonth" style="text-align:center; letter-spacing:3px; font-size:12px;">FEBRUARI</p>
 
       <div class="date-grid anim-zoom">
         <div><span class="script" style="font-size:28px; color:var(--ink-accent);">Akad</span><br><small class="muted" id="akadTimeShort">10.00</small></div>
@@ -696,7 +698,7 @@
         <div><span class="script" style="font-size:28px; color:var(--ink-accent);">Resepsi</span><br><small class="muted" id="resepsiTimeShort">13.00</small></div>
       </div>
 
-      <svg class="anim-rise" viewBox="0 0 360 110" style="width:100%; max-width:340px; display:block; margin:10px auto 22px; opacity:0.9;">
+      <svg class="anim-back" viewBox="0 0 360 110" style="width:100%; max-width:340px; display:block; margin:10px auto 22px; opacity:0.9;">
         <g fill="none" stroke="var(--ink-light)" stroke-width="1.4" style="color:var(--ink-light);">
           <rect x="26" y="56" width="308" height="48"/>
           <polygon points="180,14 238,44 122,44"/>
@@ -724,7 +726,7 @@
         <p class="muted" id="resepsiAddress">Goalawa</p>
       </div>
 
-      <div style="text-align:center; margin:8px 0 8px; position:relative; z-index:5;" class="anim-rise">
+      <div style="text-align:center; margin:8px 0 8px; position:relative; z-index:5;" class="anim-zoom">
         <a class="btn btn-outline" id="mapLink" href="https://maps.app.goo.gl/BYBNgNbDKTcHvHCk9?g_st=ac" target="_blank" rel="noopener">Google Maps</a>
       </div>
     </section>
@@ -732,15 +734,15 @@
     <section id="sec-story" class="bg-curtain">
       <h2 class="title script anim-rise">Love Story</h2>
       <div id="storyList">
-        <div class="story-item anim-left">
+        <div class="story-item anim-down">
           <h4 class="script">Awal Pertemuan</h4>
           <p class="muted" id="story1Text">Awalnya hanya saling menyapa dan bertukar obrolan singkat seputar hal-hal sehari-hari yang kebetulan bersinggungan. Tidak ada kesan berlebihan pada hari pertama, hanya percakapan ringan yang pelan-pelan terasa cocok. Dari seringnya mengobrol dan bertukar cerita, keduanya mulai merasa nyaman dengan kehadiran satu sama lain.</p>
         </div>
-        <div class="story-item anim-right">
+        <div class="story-item anim-back">
           <h4 class="script">Perjalanan Bersama</h4>
           <p class="muted" id="story2Text">Setelah mulai saling mengenal lebih dekat, hari-hari mereka diisi oleh berbagai cerita, tawa, serta pengalaman bersama. Seperti hubungan pada umumnya, perjalanan mereka tidak selalu mulus; ada kalanya kesibukan membuat waktu bertemu terbatas, atau ada perbedaan pendapat yang perlu dibicarakan dengan sabar.</p>
         </div>
-        <div class="story-item anim-left">
+        <div class="story-item anim-rise">
           <h4 class="script">Komitmen</h4>
           <p class="muted" id="story3Text">Seiring matangnya rasa saling memahami, mereka memutuskan untuk melangkah ke jenjang yang lebih serius, yakni pernikahan. Keputusan tersebut diambil dengan penuh pertimbangan, kesiapan, dan niat untuk membangun kehidupan rumah tangga bersama. Bagi mereka, menikah bukan sekadar menyatukan dua perjalanan, melainkan komitmen saling menjaga.</p>
         </div>
@@ -750,10 +752,10 @@
     <section id="sec-gallery" class="bg-wine-velvet">
       <h2 class="title script anim-rise">Gallery</h2>
       <div class="collage" id="collageGrid">
-        <img class="anim-zoom" src="https://lh3.googleusercontent.com/d/1GV2gaxPbU9oP6qfYJImL_GfYQf2Z7q38" alt="Galeri 1" />
-        <img class="anim-zoom" src="https://lh3.googleusercontent.com/d/1opnxSQgDBES5LOimGCGtc7H9Wnp7FHQ4" alt="Galeri 2" />
-        <img class="anim-zoom" src="https://lh3.googleusercontent.com/d/1VUrUSbjDuCravv7KO8RdiQ9ylXaQHrcv" alt="Galeri 3" />
-        <img class="anim-zoom" src="https://lh3.googleusercontent.com/d/1AxcKC4DpsvoMBwzN9XDyT2tOXOm7MF8l" alt="Galeri 4" />
+        <img class="anim-left" src="https://lh3.googleusercontent.com/d/1GV2gaxPbU9oP6qfYJImL_GfYQf2Z7q38" alt="Galeri 1" />
+        <img class="anim-right" src="https://lh3.googleusercontent.com/d/1opnxSQgDBES5LOimGCGtc7H9Wnp7FHQ4" alt="Galeri 2" />
+        <img class="anim-down" src="https://lh3.googleusercontent.com/d/1VUrUSbjDuCravv7KO8RdiQ9ylXaQHrcv" alt="Galeri 3" />
+        <img class="anim-back" src="https://lh3.googleusercontent.com/d/1AxcKC4DpsvoMBwzN9XDyT2tOXOm7MF8l" alt="Galeri 4" />
         <img class="span2 anim-zoom" src="https://lh3.googleusercontent.com/d/1xd8dLcWDrGojTqaJ7bQAIFDLgksepOrc" alt="Galeri 5" />
       </div>
     </section>
@@ -780,7 +782,7 @@
       </div>
 
       <h2 class="title script anim-rise">Wishes &amp; RSVP</h2>
-      <form id="wishForm" class="anim-rise">
+      <form id="wishForm" class="anim-left">
         <input id="wName" type="text" placeholder="Nama Anda" required />
         <select id="wStatus" required>
           <option value="">Konfirmasi Kehadiran</option>
@@ -791,7 +793,7 @@
         <button class="btn" type="submit">Kirim Konfirmasi</button>
       </form>
       <div class="wishes" id="wishList">
-        <div class="wish anim-rise"><strong>Keluarga Besar</strong><span class="muted">Hadir</span><p style="margin-top:4px;">Semoga sakinah, mawaddah, warahmah untuk Sunjae &amp; Imsol.</p></div>
+        <div class="wish anim-right"><strong>Keluarga Besar</strong><span class="muted">Hadir</span><p style="margin-top:4px;">Semoga sakinah, mawaddah, warahmah untuk Sunjae &amp; Imsol.</p></div>
       </div>
     </section>
 
@@ -809,7 +811,7 @@
         </div>
       </div>
 
-      <img class="brand-mark anim-zoom" src="auvida-memory.jpg" alt="auvida memory" />
+      <img class="brand-mark anim-back" src="auvida-memory.jpg" alt="auvida memory" />
     </footer>
   </div>
 
@@ -1015,7 +1017,7 @@
     if (envelopeStage) envelopeStage.addEventListener("click", openInvitation);
 
     // Scroll reveal observer untuk teks dan foto serta surat saat kembali ke verse
-    const animTargets = document.querySelectorAll(".anim-rise, .anim-left, .anim-right, .anim-zoom");
+    const animTargets = document.querySelectorAll(".anim-rise, .anim-down, .anim-left, .anim-right, .anim-zoom, .anim-back");
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -1490,10 +1492,12 @@
         }
 
         const collageImgs = document.querySelectorAll("#collageGrid img");
+        const galleryAnims = ["anim-left", "anim-right", "anim-down", "anim-back", "anim-zoom"];
         if (galleryUrls.length > 0 && collageImgs.length > 0) {
           collageImgs.forEach((imgEl, i) => {
-            if (!imgEl.classList.contains("anim-zoom") && !imgEl.classList.contains("anim-rise") && !imgEl.classList.contains("anim-left") && !imgEl.classList.contains("anim-right")) {
-              imgEl.classList.add("anim-zoom");
+            const hasAnim = galleryAnims.some((cls) => imgEl.classList.contains(cls)) || imgEl.classList.contains("anim-rise");
+            if (!hasAnim) {
+              imgEl.classList.add(galleryAnims[i % galleryAnims.length]);
             }
             if (galleryUrls[i]) {
               imgEl.src = galleryUrls[i];

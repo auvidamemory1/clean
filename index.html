@@ -1244,9 +1244,9 @@
 
         const coverTitleVal = pickByHeader([/cover/, /judul/, /couple/, /pasangan/], 5);
         const brideNameVal = pickByHeader([/bride/, /mempelaiwanita/, /wanita/, /pengantinwanita/], 6);
-        const brideParentsVal = pickByHeader([/brideparent/, /ortuwanita/, /orangtuawanita/, /ayahibuwanita/], 7);
+        const brideParentsVal = pickByHeader([/brideparent/, /ortuwanita/, /orangtuawanita/, /ayahibuwanita/, /orangtua.*wanita/, /ortu.*bride/, /ayah.*ibu.*wanita/, /namaorangtua.*wanita/], 7);
         const groomNameVal = pickByHeader([/groom/, /mempelaipria/, /pria/, /pengantinpria/], 8);
-        const groomParentsVal = pickByHeader([/groomparent/, /ortupria/, /orangtuapria/, /ayahibupria/], 9);
+        const groomParentsVal = pickByHeader([/groomparent/, /ortupria/, /orangtuapria/, /ayahibupria/, /orangtua.*pria/, /ortu.*groom/, /ayah.*ibu.*pria/, /namaorangtua.*pria/], 9);
 
         const formattedTitle = formatCoupleCoverTitle(coverTitleVal, brideNameVal, groomNameVal);
         if (formattedTitle) {
@@ -1256,10 +1256,17 @@
           if (ct) ct.textContent = formattedTitle;
           if (clt) clt.textContent = formattedTitle;
         }
+        const formatParentsText = (raw, rolePrefix) => {
+          const clean = String(raw || "").trim().replace(/\s+/g, " ");
+          if (!clean) return "";
+          if (/^(putri|putra|anak)\s+(dari|ke)\b/i.test(clean)) return clean;
+          return `${rolePrefix} ${clean}`;
+        };
+
         if (brideNameVal) document.getElementById("brideName").textContent = brideNameVal;
-        if (brideParentsVal) document.getElementById("brideParents").textContent = brideParentsVal;
+        if (brideParentsVal) document.getElementById("brideParents").textContent = formatParentsText(brideParentsVal, "Putri dari");
         if (groomNameVal) document.getElementById("groomName").textContent = groomNameVal;
-        if (groomParentsVal) document.getElementById("groomParents").textContent = groomParentsVal;
+        if (groomParentsVal) document.getElementById("groomParents").textContent = formatParentsText(groomParentsVal, "Putra dari");
 
         const akadDateVal = pickByHeader([/tanggalakad/, /akad.*tanggal/, /tglakad/], -1);
         const akadTimeVal = pickByHeader([/waktuakad/, /jamakad/, /akad.*jam/], -1);

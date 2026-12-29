@@ -834,8 +834,8 @@
       if (preloader) preloader.classList.add("hide");
     };
 
-    // Batas waktu aman agar halaman tetap muncul jika jaringan lambat
-    setTimeout(finishHydration, 2600);
+    // Batas waktu aman diperpanjang agar data spreadsheet sempat dimuat penuh
+    setTimeout(finishHydration, 8000);
 
     function parseInvitationParams() {
       const rawSearch = (location.search || "").replace(/^\?/, "");
@@ -1162,7 +1162,7 @@
       bindCopyButtons();
     }
 
-    // Muat & cocokkan seluruh data dari Google Spreadsheet sebelum menampilkan konten utama
+    // Muat & cocokkan seluruh data dari Google Spreadsheet secara dinamis
     async function loadSheetData() {
       if (!SHEET_ID) {
         finishHydration();
@@ -1189,71 +1189,34 @@
           return String((c.v != null ? c.v : c.f) || "").trim();
         };
 
-        const TEMPLATE_MODE = "sederhana";
-
         const headerMap = {};
         cols.forEach((col, idx) => {
           const h = slugify((col && (col.label || col.id)) || "");
           if (h && !(h in headerMap)) headerMap[h] = idx;
         });
 
-        const getRowChoice = (r) => {
-          for (const [hKey, cIdx] of Object.entries(headerMap)) {
-            if (/pilihan|template|tipe|jenis|model/.test(hKey)) {
-              const v = cellVal(r, cIdx).toLowerCase();
-              if (v) return v;
-            }
-          }
-          return "";
-        };
-
-        const getRowLink = (r) => {
-          for (const [hKey, cIdx] of Object.entries(headerMap)) {
-            if (/^link$|urlundangan|linkundangan/.test(hKey)) {
-              const v = cellVal(r, cIdx);
-              if (v) return v;
-            }
-          }
-          return "";
-        };
-
+        // Pencocokan fleksibel: cek nilai sel langsung maupun parameter ?wedding= di URL link
         const rowMatchesSlug = (r, key) => {
           if (!key || !r || !Array.isArray(r.c)) return false;
-          return r.c.some((_, idx) => slugify(cellVal(r, idx)) === key);
+          return r.c.some((_, idx) => {
+            const raw = cellVal(r, idx);
+            if (!raw) return false;
+            const s = slugify(raw);
+            if (s === key) return true;
+            if (raw.includes("wedding=")) {
+              const m = raw.match(/[?&]wedding=([^&=]+)/i);
+              if (m && slugify(decodeURIComponent(m[1])) === key) return true;
+            }
+            return false;
+          });
         };
 
-        const sederhanaRows = rows.filter((r) => {
-          const ch = getRowChoice(r);
-          return !ch || ch.includes(TEMPLATE_MODE);
-        });
-
-        let chosenRow = (sederhanaRows[sederhanaRows.length - 1]) || rows[rows.length - 1] || rows[0];
-
+        // Ambil baris yang cocok dengan slug tanpa dibatasi pilihan template (mendukung semua tema yang berubah-ubah)
+        let chosenRow = rows[rows.length - 1] || rows[0];
         if (lookupKey) {
-          const exactSederhanaMatch = rows.find((r) => {
-            const ch = getRowChoice(r);
-            return rowMatchesSlug(r, lookupKey) && (!ch || ch.includes(TEMPLATE_MODE));
-          });
-
-          if (exactSederhanaMatch) {
-            chosenRow = exactSederhanaMatch;
-          } else {
-            const anyMatch = rows.find((r) => rowMatchesSlug(r, lookupKey));
-            if (anyMatch) {
-              const targetLink = getRowLink(anyMatch);
-              const ch = getRowChoice(anyMatch);
-              if (targetLink && ch && !ch.includes(TEMPLATE_MODE)) {
-                // Jika baris ini milik template lain (misal Minimalis) dan punya link tersendiri, arahkan ke link aslinya
-                try {
-                  const destUrl = new URL(targetLink, location.href);
-                  if (destUrl.href !== location.href) {
-                    location.replace(destUrl.href);
-                    return;
-                  }
-                } catch (_) {}
-              }
-              chosenRow = anyMatch;
-            }
+          const exactMatch = rows.find((r) => rowMatchesSlug(r, lookupKey));
+          if (exactMatch) {
+            chosenRow = exactMatch;
           }
         }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Wedding Of Yon Jung &amp; Sonho</title>
+  <title>Undangan Pernikahan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -160,7 +160,6 @@
       --border-light: #697d3b;
     }
 
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -173,7 +172,6 @@
       transition: none;
     }
 
-    /* Tahan tampilan sampai data spreadsheet selesai dimuat agar tidak terlihat perubahan nama/warna sebelumnya */
     body.hydrating #cover,
     body.hydrating .frame,
     body.hydrating .music-btn,
@@ -196,7 +194,6 @@
     .script { font-family: "Alex Brush", cursive; font-weight: 400; }
     .muted { color: var(--ink-muted); font-size: 13px; line-height: 1.6; }
 
-    /* Semua bagian menggunakan satu keluarga warna tema yang aktif */
     .bg-curtain {
       background-color: var(--base-main);
       background-image:
@@ -324,7 +321,6 @@
     }
     .preloader.hide { display: none; }
 
-    /* Cover & Envelope Opening */
     .cover {
       position: fixed;
       inset: 0;
@@ -462,7 +458,6 @@
     section { padding: 54px 22px; }
     .title { text-align: center; font-size: 50px; color: var(--ink-accent); margin-bottom: 18px; line-height: 1.06; }
 
-    /* Efek masuk teks dan foto: kiri, kanan, atas, bawah, depan (zoom in), belakang (zoom out/depth) */
     .anim-rise, .anim-down, .anim-left, .anim-right, .anim-zoom, .anim-back {
       opacity: 0;
       transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
@@ -479,7 +474,6 @@
       transform: translate3d(0, 0, 0) scale(1);
     }
 
-    /* Kotak surat persegi panjang di dalam amplop + efek keluar slow */
     .verse-wrap { position: relative; z-index: 5; margin-top: 10px; padding: 0 2px; }
     .env-back {
       position: relative;
@@ -551,6 +545,7 @@
 
     .gift-box { background: rgba(0, 0, 0, 0.24); border: 1px solid var(--ink-soft); border-radius: 18px; padding: 26px 18px; text-align: center; position: relative; z-index: 5; margin-bottom: 28px; }
     .bank-card { background: rgba(255, 255, 255, 0.07); border: 1px solid var(--ink-soft); border-radius: 14px; padding: 16px; margin: 12px 0; }
+    .bank-meta { font-size: 12px; color: var(--ink-muted); margin-top: 4px; }
     .msg { font-size: 12px; color: var(--ink-accent); margin-top: 8px; min-height: 16px; }
 
     form { display: grid; gap: 10px; margin-bottom: 16px; position: relative; z-index: 5; }
@@ -605,13 +600,13 @@
   </div>
 
   <div class="preloader" id="preloader" aria-label="Memuat"><span class="loader-flowers">✿ ❀ ✿</span></div>
-  <audio id="bgMusic" src="shower.mp3" preload="metadata" loop></audio>
+  <audio id="bgMusic" preload="metadata" loop></audio>
 
   <div class="cover" id="cover">
     <div class="cover-box" id="coverBox">
       <div class="cover-title" style="position:relative; z-index:5;">
         <small>We’re Getting Married</small>
-        <h1 class="script" id="coverTitle"><span>Sonho</span><span class="cov-amp">&amp;</span><span>Yon Jung</span></h1>
+        <h1 class="script" id="coverTitle"><span>Mempelai 1</span><span class="cov-amp">&amp;</span><span>Mempelai 2</span></h1>
       </div>
 
       <div class="envelope-stage" id="envelopeStage" title="Klik amplop untuk membuka">
@@ -653,7 +648,7 @@
             <button type="button" id="toggleMusic" aria-label="Play/Pause">▶</button>
             <button type="button" id="loopMusic" aria-label="Loop">🔁</button>
           </div>
-          <p class="muted" style="font-size:12px;">Click on the player to listen to our song · <strong id="songLabel">menua bersama</strong></p>
+          <p class="muted" style="font-size:12px;">Click on the player to listen to our song · <strong id="songLabel">Musik Undangan</strong></p>
         </div>
 
         <div class="cd anim-back">
@@ -670,32 +665,32 @@
       <p class="greet anim-left">Dengan memohon rahmat &amp; ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada pernikahan:</p>
 
       <div class="couple-row anim-left">
-        <div class="oval-photo anim-left"><img id="brideImg" src="https://lh3.googleusercontent.com/d/1eo_Ho78bB6PsRyWQKgZLVRzm05S63Efo" alt="Go yon jung" /></div>
+        <div class="oval-photo anim-left"><img id="brideImg" src="foto-1.jpg" alt="Mempelai Wanita" /></div>
         <div class="couple-meta anim-right">
-          <h3 class="script" id="brideName">Go yon jung</h3>
-          <p class="muted" id="brideParents">Bapak ahmad dan ibu mulan</p>
+          <h3 class="script" id="brideName">Mempelai Wanita</h3>
+          <p class="muted" id="brideParents"></p>
         </div>
       </div>
 
       <div class="amp script anim-zoom">&amp;</div>
 
       <div class="couple-row reverse anim-right">
-        <div class="oval-photo anim-right"><img id="groomImg" src="https://lh3.googleusercontent.com/d/1lp2TwSMTCyJWJQtVjYjxfdKdec1AeYDO" alt="Kim sonho" /></div>
+        <div class="oval-photo anim-right"><img id="groomImg" src="foto-1.jpg" alt="Mempelai Pria" /></div>
         <div class="couple-meta anim-left">
-          <h3 class="script" id="groomName">Kim sonho</h3>
-          <p class="muted" id="groomParents">Bapak Dani dan Ibu Mulan</p>
+          <h3 class="script" id="groomName">Mempelai Pria</h3>
+          <p class="muted" id="groomParents"></p>
         </div>
       </div>
     </section>
 
     <section id="sec-event" class="bg-forest-velvet">
       <h2 class="title script anim-rise">Save the Date</h2>
-      <p class="muted anim-down" id="eventMonth" style="text-align:center; letter-spacing:3px; font-size:12px;">FEBRUARI</p>
+      <p class="muted anim-down" id="eventMonth" style="text-align:center; letter-spacing:3px; font-size:12px;"></p>
 
       <div class="date-grid anim-zoom">
-        <div><span class="script" style="font-size:28px; color:var(--ink-accent);">Akad</span><br><small class="muted" id="akadTimeShort">10.00</small></div>
-        <div class="big-day serif" id="bigDay">03<div style="font-size:12px; font-weight:400; color:var(--ink-muted); margin-top:4px;" id="bigYear">2027</div></div>
-        <div><span class="script" style="font-size:28px; color:var(--ink-accent);">Resepsi</span><br><small class="muted" id="resepsiTimeShort">13.00</small></div>
+        <div><span class="script" style="font-size:28px; color:var(--ink-accent);">Akad</span><br><small class="muted" id="akadTimeShort">-</small></div>
+        <div class="big-day serif" id="bigDay">--<div style="font-size:12px; font-weight:400; color:var(--ink-muted); margin-top:4px;" id="bigYear">----</div></div>
+        <div><span class="script" style="font-size:28px; color:var(--ink-accent);">Resepsi</span><br><small class="muted" id="resepsiTimeShort">-</small></div>
       </div>
 
       <svg class="anim-back" viewBox="0 0 360 110" style="width:100%; max-width:340px; display:block; margin:10px auto 22px; opacity:0.9;">
@@ -712,20 +707,20 @@
 
       <div class="event-card anim-left">
         <h3 class="script">Akad</h3>
-        <p style="font-size:17px; font-weight:600; margin-top:4px;" id="akadDateFull">Sabtu, 03 Maret 2027</p>
-        <p class="muted" id="akadTime">Sabtu, 03 Maret 2027 jam 10.00</p>
-        <p style="font-size:13px; margin-top:10px; font-weight:600;" id="akadVenue">Goalawa</p>
+        <p style="font-size:17px; font-weight:600; margin-top:4px;" id="akadDateFull">-</p>
+        <p class="muted" id="akadTime">-</p>
+        <p style="font-size:13px; margin-top:10px; font-weight:600;" id="akadVenue">-</p>
       </div>
 
       <div class="event-card anim-right">
         <h3 class="script">Resepsi</h3>
-        <p style="font-size:17px; font-weight:600; margin-top:4px;" id="resepsiDateFull">Sabtu, 03 Maret 2027</p>
-        <p class="muted" id="resepsiTime">Sabtu, 03 Maret 2027 jam 13.00</p>
-        <p style="font-size:13px; margin-top:10px; font-weight:600;" id="resepsiVenue">Goalawa</p>
+        <p style="font-size:17px; font-weight:600; margin-top:4px;" id="resepsiDateFull">-</p>
+        <p class="muted" id="resepsiTime">-</p>
+        <p style="font-size:13px; margin-top:10px; font-weight:600;" id="resepsiVenue">-</p>
       </div>
 
       <div style="text-align:center; margin:8px 0 8px; position:relative; z-index:5;" class="anim-zoom">
-        <a class="btn btn-outline" id="mapLink" href="https://maps.app.goo.gl/BYBNgNbDKTcHvHCk9?g_st=ac" target="_blank" rel="noopener">Google Maps</a>
+        <a class="btn btn-outline" id="mapLink" href="#" target="_blank" rel="noopener">Google Maps</a>
       </div>
     </section>
 
@@ -750,11 +745,11 @@
     <section id="sec-gallery" class="bg-wine-velvet">
       <h2 class="title script anim-rise">Gallery</h2>
       <div class="collage" id="collageGrid">
-        <img class="anim-left" src="https://lh3.googleusercontent.com/d/1GV2gaxPbU9oP6qfYJImL_GfYQf2Z7q38" alt="Galeri 1" />
-        <img class="anim-right" src="https://lh3.googleusercontent.com/d/1opnxSQgDBES5LOimGCGtc7H9Wnp7FHQ4" alt="Galeri 2" />
-        <img class="anim-down" src="https://lh3.googleusercontent.com/d/1VUrUSbjDuCravv7KO8RdiQ9ylXaQHrcv" alt="Galeri 3" />
-        <img class="anim-back" src="https://lh3.googleusercontent.com/d/1AxcKC4DpsvoMBwzN9XDyT2tOXOm7MF8l" alt="Galeri 4" />
-        <img class="span2 anim-zoom" src="https://lh3.googleusercontent.com/d/1xd8dLcWDrGojTqaJ7bQAIFDLgksepOrc" alt="Galeri 5" />
+        <img class="anim-left" src="foto-1.jpg" alt="Galeri 1" />
+        <img class="anim-right" src="foto-1.jpg" alt="Galeri 2" />
+        <img class="anim-down" src="foto-1.jpg" alt="Galeri 3" />
+        <img class="anim-back" src="foto-1.jpg" alt="Galeri 4" />
+        <img class="span2 anim-zoom" src="foto-1.jpg" alt="Galeri 5" />
       </div>
     </section>
 
@@ -763,17 +758,8 @@
       <div class="gift-box anim-zoom">
         <div style="font-size:32px; margin-bottom:6px;">🎁</div>
         <p class="muted">Doa restu dan kehadiran Anda merupakan karunia yang sangat berarti bagi kami. Namun, jika memberi adalah ungkapan tanda kasih, Anda dapat memberi melalui:</p>
-        <div id="giftAccounts">
-          <div class="bank-card">
-            <div style="font-size:19px; font-weight:600; letter-spacing:1px;">019847489</div>
-            <button class="btn copyBtn" data-copy="019847489" type="button" style="margin-top:10px;">Copy</button>
-          </div>
-          <div class="bank-card">
-            <div style="font-size:19px; font-weight:600; letter-spacing:1px;">92820101872737</div>
-            <button class="btn copyBtn" data-copy="92820101872737" type="button" style="margin-top:10px;">Copy</button>
-          </div>
-        </div>
-        <p class="muted" id="giftAddress"><strong>Alamat Kado:</strong> Home</p>
+        <div id="giftAccounts"></div>
+        <p class="muted" id="giftAddress"></p>
         <div class="msg" id="giftMsg"></div>
       </div>
 
@@ -789,7 +775,7 @@
         <button class="btn" type="submit">Kirim Konfirmasi</button>
       </form>
       <div class="wishes" id="wishList">
-        <div class="wish anim-right"><strong>Keluarga Besar</strong><span class="muted">Hadir</span><p style="margin-top:4px;">Semoga sakinah, mawaddah, warahmah untuk Sunjae &amp; Imsol.</p></div>
+        <div class="wish anim-right"><strong>Keluarga Besar</strong><span class="muted">Hadir</span><p style="margin-top:4px;">Semoga sakinah, mawaddah, warahmah.</p></div>
       </div>
     </section>
 
@@ -800,7 +786,7 @@
             <div class="quill-mover" aria-hidden="true">✒</div>
             <p class="muted" style="margin-top:8px;">Menjadi sebuah kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dalam hari bahagia kami. Terima kasih atas segala ucapan, doa, dan perhatian yang diberikan.</p>
             <p style="font-size:13px; margin-top:12px;">Sampai jumpa di hari pernikahan kami!</p>
-            <h3 class="script" id="closingTitle">Yon Jung &amp; Sonho</h3>
+            <h3 class="script" id="closingTitle">Mempelai 1 &amp; Mempelai 2</h3>
           </div>
           <div class="env-pocket"><div class="tassel"></div></div>
           <div class="env-seal-mini">♥</div>
@@ -834,7 +820,6 @@
       if (preloader) preloader.classList.add("hide");
     };
 
-    // Batas waktu aman diperpanjang agar data spreadsheet sempat dimuat penuh
     setTimeout(finishHydration, 8000);
 
     function parseInvitationParams() {
@@ -853,11 +838,23 @@
     }
 
     const slugify = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "").trim();
+    const isUrlLike = (s) => /^(https?:\/\/|www\.|drive\.google\.com|googleusercontent\.com)/i.test(String(s || "").trim());
+
     const parsedParams = parseInvitationParams();
-    const weddingSlug = parsedParams.slug || "yon-jung-dan-sonho";
+    // Tanpa paksaan slug bawaan jika parameter wedding tidak ada
+    const weddingSlug = parsedParams.slug;
     const to = parsedParams.guest;
     const themeOverride = parsedParams.themeOverride;
     const lookupKey = slugify(weddingSlug);
+
+    const escapeHtml = (str) =>
+      String(str || "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
 
     const wNameInput = document.getElementById("wName");
     if (to) {
@@ -867,7 +864,7 @@
 
     const firstWord = (name) => String(name || "").trim().split(/\s+/)[0] || "";
     const hasCoupleSeparator = (str) =>
-      /(&| dan | and | with |[+/])/i.test(str) ||
+      /(&|\bdan\b|\band\b|\bwith\b|[+/])/i.test(str) ||
       /\S+\s*-\s*\S+/.test(str);
 
     function splitCoupleThreeLines(coverTitle, brideName, groomName) {
@@ -875,45 +872,36 @@
         .trim()
         .replace(/\s+(dan|and|with)\s+/gi, "&")
         .replace(/\s+/g, " ");
-      const groomFirst = firstWord(groomName);
-      const brideFirst = firstWord(brideName);
 
       if (cleanCover && hasCoupleSeparator(cleanCover)) {
-        const parts = cleanCover.split(/\s*&\s*/).map((p) => p.trim()).filter(Boolean);
+        const parts = cleanCover.split(/\s*(?:&|\+|\/|-)\s*/).map((p) => p.trim()).filter(Boolean);
         if (parts.length >= 2) {
-          return {
-            first: parts[0],
-            second: parts[1]
-          };
+          return { first: parts[0], second: parts[1] };
         }
       }
-      if (groomName && brideName) {
-        return { first: String(groomName).trim(), second: String(brideName).trim() };
+      if (brideName && groomName) {
+        return { first: String(brideName).trim(), second: String(groomName).trim() };
       }
-      if (groomFirst && brideFirst) {
-        return { first: groomFirst, second: brideFirst };
-      }
-      if (cleanCover && groomFirst && cleanCover.toLowerCase() !== groomFirst.toLowerCase()) {
-        return { first: cleanCover, second: groomFirst };
+      const bFirst = firstWord(brideName);
+      const gFirst = firstWord(groomName);
+      if (bFirst && gFirst) {
+        return { first: bFirst, second: gFirst };
       }
       return {
-        first: String(groomName || cleanCover || "Jungkook").trim(),
-        second: String(brideName || "Lisa").trim()
+        first: String(brideName || cleanCover || "").trim(),
+        second: String(groomName || "").trim()
       };
     }
 
     function renderThreeTierCoverTitle(el, pair) {
       if (!el || !pair) return;
-      el.innerHTML = `<span>${escapeHtml(pair.first)}</span><span class="cov-amp">&amp;</span><span>${escapeHtml(pair.second)}</span>`;
-    }
-
-    function formatCoupleCoverTitle(coverTitle, brideName, groomName) {
-      const pair = splitCoupleThreeLines(coverTitle, brideName, groomName);
-      return `${pair.first} & ${pair.second}`;
+      const a = pair.first || "Mempelai 1";
+      const b = pair.second || "Mempelai 2";
+      el.innerHTML = `<span>${escapeHtml(a)}</span><span class="cov-amp">&amp;</span><span>${escapeHtml(b)}</span>`;
     }
 
     // Countdown
-    let targetMs = new Date("2027-03-03T10:00:00+07:00").getTime();
+    let targetMs = null;
     const dDays = document.getElementById("dDays");
     const dHours = document.getElementById("dHours");
     const dMins = document.getElementById("dMins");
@@ -921,13 +909,13 @@
     const pad2 = (n) => String(Math.max(0, n)).padStart(2, "0");
 
     function updateCountdown() {
+      if (!targetMs || Number.isNaN(targetMs)) return;
       const diff = targetMs - Date.now();
       if (dDays) dDays.textContent = pad2(Math.floor(diff / 86400000));
       if (dHours) dHours.textContent = pad2(Math.floor((diff % 86400000) / 3600000));
       if (dMins) dMins.textContent = pad2(Math.floor((diff % 3600000) / 60000));
       if (dSecs) dSecs.textContent = pad2(Math.floor((diff % 60000) / 1000));
     }
-    updateCountdown();
     setInterval(updateCountdown, 1000);
 
     // Audio & Player Controls
@@ -941,13 +929,11 @@
 
     function syncMusicUI() {
       if (toggleMusicBtn) toggleMusicBtn.textContent = isPlaying ? "⏸" : "▶";
-      if (musicBtn) {
-        musicBtn.textContent = isPlaying ? "⏸" : "♪";
-      }
+      if (musicBtn) musicBtn.textContent = isPlaying ? "⏸" : "♪";
     }
 
     async function setMusicState(play) {
-      if (!audio) return;
+      if (!audio || !audio.getAttribute("src")) return;
       if (play) {
         try {
           await audio.play();
@@ -989,9 +975,7 @@
     function triggerSlowLetterOut() {
       if (!verseLetter) return;
       verseLetter.classList.remove("letter-out");
-      setTimeout(() => {
-        verseLetter.classList.add("letter-out");
-      }, 140);
+      setTimeout(() => verseLetter.classList.add("letter-out"), 140);
     }
 
     function openInvitation() {
@@ -1012,7 +996,7 @@
     if (openBtn) openBtn.addEventListener("click", openInvitation);
     if (envelopeStage) envelopeStage.addEventListener("click", openInvitation);
 
-    // Scroll reveal observer untuk teks dan foto serta surat saat kembali ke verse
+    // Scroll reveal observer
     const animTargets = document.querySelectorAll(".anim-rise, .anim-down, .anim-left, .anim-right, .anim-zoom, .anim-back");
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver((entries) => {
@@ -1063,15 +1047,6 @@
     const wStatusInput = document.getElementById("wStatus");
     const wTextInput = document.getElementById("wText");
 
-    const escapeHtml = (str) =>
-      String(str || "").replace(/[&<>"']/g, (ch) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[ch]));
-
     if (wishForm && wishList) {
       wishForm.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -1091,43 +1066,16 @@
     }
 
     const ALL_THEMES = {
-      "sage": "sage",
-      "hijau": "sage",
-      "forest": "sage",
-      "emerald": "sage",
-      "sage-amplop": "sage",
-      "rose": "rose",
-      "merahmuda": "rose",
-      "dustyrose": "rose",
-      "pink": "rose",
-      "rose-amplop": "rose",
-      "slate": "slate",
-      "birukeabuan": "slate",
-      "navy": "slate",
-      "slate-amplop": "slate",
-      "coklat": "coklat",
-      "cokelat": "coklat",
-      "brown": "coklat",
-      "cream": "cream",
-      "krem": "cream",
-      "lavender": "lavender",
-      "ungu": "lavender",
-      "ungumuda": "lavender",
-      "sky": "sky",
-      "birulangit": "sky",
-      "biru": "sky",
-      "burgundy": "burgundy",
-      "merahanggur": "burgundy",
-      "maroon": "burgundy",
-      "merah": "burgundy",
-      "abu": "abu",
-      "abuabu": "abu",
-      "grey": "abu",
-      "gray": "abu",
-      "olive": "olive",
-      "zaitun": "olive",
-      "lumut": "olive",
-      "hijauzaitun": "olive"
+      "sage": "sage", "hijau": "sage", "forest": "sage", "emerald": "sage", "sageamplop": "sage",
+      "rose": "rose", "merahmuda": "rose", "dustyrose": "rose", "pink": "rose", "roseamplop": "rose",
+      "slate": "slate", "birukeabuan": "slate", "navy": "slate", "slateamplop": "slate",
+      "coklat": "coklat", "cokelat": "coklat", "brown": "coklat",
+      "cream": "cream", "krem": "cream",
+      "lavender": "lavender", "ungu": "lavender", "ungumuda": "lavender",
+      "sky": "sky", "birulangit": "sky", "biru": "sky",
+      "burgundy": "burgundy", "merahanggur": "burgundy", "maroon": "burgundy", "merah": "burgundy",
+      "abu": "abu", "abuabu": "abu", "grey": "abu", "gray": "abu",
+      "olive": "olive", "zaitun": "olive", "lumut": "olive", "hijauzaitun": "olive"
     };
 
     function resolveThemeKey(rawTheme) {
@@ -1146,9 +1094,7 @@
       document.body.setAttribute("data-theme", chosen);
     }
 
-    if (themeOverride) {
-      applyThemeByName(themeOverride);
-    }
+    if (themeOverride) applyThemeByName(themeOverride);
 
     function renderBanks(banksList) {
       const container = document.getElementById("giftAccounts");
@@ -1156,13 +1102,22 @@
       container.innerHTML = banksList.map((b) => `
         <div class="bank-card">
           <div style="font-size:19px; font-weight:600; letter-spacing:1px;">${escapeHtml(b.number)}</div>
+          ${b.label ? `<div class="bank-meta">${escapeHtml(b.label)}</div>` : ""}
           <button class="btn copyBtn" data-copy="${escapeHtml(b.number)}" type="button" style="margin-top:10px;">Copy</button>
         </div>
       `).join("");
       bindCopyButtons();
     }
 
-    // Muat & cocokkan seluruh data dari Google Spreadsheet secara dinamis
+    function parseBankCell(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return null;
+      const m = s.match(/^(.+?)\s+a\.?n\.?\s+(.+)$/i);
+      if (m) return { number: m[1].trim(), label: `a.n. ${m[2].trim()}` };
+      return { number: s, label: "" };
+    }
+
+    // Muat & cocokkan data dari Google Spreadsheet secara dinamis
     async function loadSheetData() {
       if (!SHEET_ID) {
         finishHydration();
@@ -1186,7 +1141,8 @@
         const cellVal = (r, cIdx) => {
           if (!r || !Array.isArray(r.c) || cIdx < 0 || !r.c[cIdx]) return "";
           const c = r.c[cIdx];
-          return String((c.v != null ? c.v : c.f) || "").trim();
+          if (c.f && typeof c.v === "string" && c.v.startsWith("Date(")) return String(c.f).trim();
+          return String((c.f != null && c.f !== "" ? c.f : c.v) ?? "").trim();
         };
 
         const headerMap = {};
@@ -1195,14 +1151,17 @@
           if (h && !(h in headerMap)) headerMap[h] = idx;
         });
 
-        // Pencocokan fleksibel: cek nilai sel langsung maupun parameter ?wedding= di URL link
+        const rowHasAnyValue = (r) => r && Array.isArray(r.c) && r.c.some((_, idx) => Boolean(cellVal(r, idx)));
+        const validRows = rows.filter(rowHasAnyValue);
+        if (!validRows.length) return;
+
         const rowMatchesSlug = (r, key) => {
           if (!key || !r || !Array.isArray(r.c)) return false;
           return r.c.some((_, idx) => {
             const raw = cellVal(r, idx);
             if (!raw) return false;
             const s = slugify(raw);
-            if (s === key) return true;
+            if (s === key || (s.length > 4 && s.includes(key))) return true;
             if (raw.includes("wedding=")) {
               const m = raw.match(/[?&]wedding=([^&=]+)/i);
               if (m && slugify(decodeURIComponent(m[1])) === key) return true;
@@ -1211,42 +1170,38 @@
           });
         };
 
-        // Ambil baris yang cocok dengan slug tanpa dibatasi pilihan template (mendukung semua tema yang berubah-ubah)
-        let chosenRow = rows[rows.length - 1] || rows[0];
+        // Cocokkan slug jika ada; jika tidak ada parameter wedding, ambil baris data terbaru yang terisi
+        let chosenRow = validRows[validRows.length - 1];
         if (lookupKey) {
-          const exactMatch = rows.find((r) => rowMatchesSlug(r, lookupKey));
-          if (exactMatch) {
-            chosenRow = exactMatch;
-          }
+          const matched = validRows.find((r) => rowMatchesSlug(r, lookupKey));
+          if (matched) chosenRow = matched;
         }
 
-        const pickByHeader = (patterns, fallbackIdx) => {
+        const pickByHeader = (patterns, { allowUrl = false } = {}) => {
           for (const pat of patterns) {
             for (const [hKey, cIdx] of Object.entries(headerMap)) {
               if (pat.test(hKey)) {
                 const v = cellVal(chosenRow, cIdx);
-                if (v) return v;
+                if (!v) continue;
+                if (!allowUrl && isUrlLike(v)) continue;
+                return v;
               }
             }
           }
-          return typeof fallbackIdx === "number" ? cellVal(chosenRow, fallbackIdx) : "";
+          return "";
         };
 
-        const themeVal = pickByHeader([/tema/, /theme/, /warna/, /amplop/, /pilihan/], -1);
-        const warnaVal = pickByHeader([/^warna$/], -1);
-        if (!themeOverride) {
-          if (warnaVal) applyThemeByName(warnaVal);
-          else if (themeVal) applyThemeByName(themeVal);
-        }
+        const themeVal = pickByHeader([/^warna$/, /tema/, /theme/, /amplop/, /pilihan/]);
+        if (!themeOverride && themeVal) applyThemeByName(themeVal);
 
-        const coverTitleVal = pickByHeader([/cover/, /judul/, /couple/, /pasangan/], 5);
-        const brideNameVal = pickByHeader([/bride/, /mempelaiwanita/, /wanita/, /pengantinwanita/], 6);
-        const brideParentsVal = pickByHeader([/brideparent/, /ortuwanita/, /orangtuawanita/, /ayahibuwanita/, /orangtua.*wanita/, /ortu.*bride/, /ayah.*ibu.*wanita/, /namaorangtua.*wanita/], 7);
-        const groomNameVal = pickByHeader([/groom/, /mempelaipria/, /pria/, /pengantinpria/], 8);
-        const groomParentsVal = pickByHeader([/groomparent/, /ortupria/, /orangtuapria/, /ayahibupria/, /orangtua.*pria/, /ortu.*groom/, /ayah.*ibu.*pria/, /namaorangtua.*pria/], 9);
+        const coverTitleVal = pickByHeader([/cover/, /judul/, /couple/, /pasangan/]);
+        const brideNameVal = pickByHeader([/bride/, /mempelaiwanita/, /wanita/, /pengantinwanita/]);
+        const brideParentsVal = pickByHeader([/brideparent/, /ortuwanita/, /orangtuawanita/, /ayahibuwanita/, /orangtua.*wanita/, /ortu.*bride/]);
+        const groomNameVal = pickByHeader([/groom/, /mempelaipria/, /pria/, /pengantinpria/]);
+        const groomParentsVal = pickByHeader([/groomparent/, /ortupria/, /orangtuapria/, /ayahibupria/, /orangtua.*pria/, /ortu.*groom/]);
 
         const coverPair = splitCoupleThreeLines(coverTitleVal, brideNameVal, groomNameVal);
-        const formattedTitle = `${coverPair.first} & ${coverPair.second}`;
+        const formattedTitle = [coverPair.first, coverPair.second].filter(Boolean).join(" & ");
         if (formattedTitle) {
           document.title = `The Wedding Of ${formattedTitle}`;
           const ct = document.getElementById("coverTitle");
@@ -1254,6 +1209,7 @@
           if (ct) renderThreeTierCoverTitle(ct, coverPair);
           if (clt) clt.textContent = formattedTitle;
         }
+
         const formatParentsText = (raw, rolePrefix) => {
           const clean = String(raw || "").trim().replace(/\s+/g, " ");
           if (!clean) return "";
@@ -1266,14 +1222,13 @@
         if (groomNameVal) document.getElementById("groomName").textContent = groomNameVal;
         if (groomParentsVal) document.getElementById("groomParents").textContent = formatParentsText(groomParentsVal, "Putra dari");
 
-        const akadDateVal = pickByHeader([/tanggalakad/, /akad.*tanggal/, /tglakad/], -1);
-        const akadTimeVal = pickByHeader([/waktuakad/, /jamakad/, /akad.*jam/], -1);
-        const resepsiDateVal = pickByHeader([/tanggalresepsi/, /resepsi.*tanggal/, /tglresepsi/], -1);
-        const resepsiTimeVal = pickByHeader([/wakturesepsi/, /jamresepsi/, /resepsi.*jam/], -1);
-        const venueVal = pickByHeader([/tempat/, /venue/, /lokasi/, /gedung/, /hotel/], -1);
-
-        const weddingDateVal = pickByHeader([/tanggalpernikahan/, /tglpernikahan/, /tanggal/], -1);
-        const mapVal = pickByHeader([/linkgooglemaps/, /googlemaps/, /maps/], -1);
+        const akadDateVal = pickByHeader([/tanggalakad/, /akad.*tanggal/, /tglakad/]);
+        const akadTimeVal = pickByHeader([/waktuakad/, /jamakad/, /akad.*jam/]);
+        const resepsiDateVal = pickByHeader([/tanggalresepsi/, /resepsi.*tanggal/, /tglresepsi/]);
+        const resepsiTimeVal = pickByHeader([/wakturesepsi/, /jamresepsi/, /resepsi.*jam/]);
+        const venueVal = pickByHeader([/tempat/, /venue/, /lokasi/, /gedung/, /hotel/]);
+        const weddingDateVal = pickByHeader([/tanggalpernikahan/, /tglpernikahan/, /tanggal/]);
+        const mapVal = pickByHeader([/linkgooglemaps/, /googlemaps/, /maps/], { allowUrl: true });
 
         if (mapVal && document.getElementById("mapLink")) {
           document.getElementById("mapLink").href = mapVal;
@@ -1338,61 +1293,38 @@
           val: cellVal(chosenRow, idx)
         })).filter((x) => x.val);
 
-        const bank1Name = pickByHeader([/bank1/, /namabank1/, /bankpertama/, /^bank$/], -1);
-        const bank1No = pickByHeader([/rek1/, /rekening1/, /norek1/, /nomorrek1/, /akunbank1/, /rekeningpertama/], -1);
-        const bank1Holder = pickByHeader([/an1/, /atasnama1/, /pemilik1/, /holder1/, /atasnama/], -1);
-
-        const bank2Name = pickByHeader([/bank2/, /namabank2/, /bankkedua/], -1);
-        const bank2No = pickByHeader([/rek2/, /rekening2/, /norek2/, /nomorrek2/, /akunbank2/, /rekeningkedua/], -1);
-        const bank2Holder = pickByHeader([/an2/, /atasnama2/, /pemilik2/, /holder2/], -1);
-
+        const bank1Raw = pickByHeader([/rek1/, /rekening1/, /norek1/, /bank1/, /^bank$/, /rekening/]);
+        const bank2Raw = pickByHeader([/rek2/, /rekening2/, /norek2/, /bank2/]);
         const extractedBanks = [];
-        const defaultHolder = formattedTitle || "Sunjae & Imsol";
 
-        if (bank1No || bank1Name) {
-          const num1 = bank1No || bank1Name;
-          const lbl1 = [bank1Name && bank1No ? bank1Name : "Bank 1", bank1Holder || defaultHolder].filter(Boolean).join(" · a.n. ");
-          extractedBanks.push({ number: num1, label: lbl1 });
-        }
-        if (bank2No || bank2Name) {
-          const num2 = bank2No || bank2Name;
-          const lbl2 = [bank2Name && bank2No ? bank2Name : "Bank 2", bank2Holder || defaultHolder].filter(Boolean).join(" · a.n. ");
-          extractedBanks.push({ number: num2, label: lbl2 });
-        }
+        [bank1Raw, bank2Raw].forEach((raw) => {
+          const parsedBank = parseBankCell(raw);
+          if (parsedBank && !extractedBanks.some((b) => b.number === parsedBank.number)) {
+            extractedBanks.push(parsedBank);
+          }
+        });
 
-        if (extractedBanks.length < 2) {
-          const bankCandidates = allCells.filter((c) => {
-            if (/bank|rek|rekening|transfer|gift|kado/.test(c.header)) return true;
-            return / (bca|mandiri|bni|bri|bsi|cimb|permata|danamon|ocbc|panin|jago|sea\s*bank|seabank|gopay|ovo|dana) /i.test(c.val) || /^\d{7,20}$/.test(c.val.replace(/[\s-]/g, ""));
-          });
-          bankCandidates.forEach((cand) => {
+        if (!extractedBanks.length) {
+          allCells.forEach((c) => {
             if (extractedBanks.length >= 2) return;
-            const already = extractedBanks.some((eb) => eb.number === cand.val);
-            if (!already) {
-              extractedBanks.push({
-                number: cand.val,
-                label: `Rekening · a.n. ${defaultHolder}`
-              });
+            if (/bank|rek|rekening|transfer|gift|kado/.test(c.header) || /\ba\.?n\.?\b/i.test(c.val)) {
+              const parsedBank = parseBankCell(c.val);
+              if (parsedBank && !extractedBanks.some((b) => b.number === parsedBank.number)) {
+                extractedBanks.push(parsedBank);
+              }
             }
           });
         }
 
-        if (extractedBanks.length > 0) {
-          renderBanks(extractedBanks.slice(0, 2));
-        }
+        if (extractedBanks.length > 0) renderBanks(extractedBanks.slice(0, 2));
 
         const normalizeMediaUrl = (raw) => {
           const val = String(raw || "").trim();
           if (!val) return "";
-          // Ubah format share Google Drive menjadi direct URL
           const mFile = val.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-          if (mFile && mFile[1]) {
-            return `https://lh3.googleusercontent.com/d/${mFile[1]}`;
-          }
+          if (mFile && mFile[1]) return `https://lh3.googleusercontent.com/d/${mFile[1]}`;
           const mOpen = val.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-          if (val.includes("drive.google.com") && mOpen && mOpen[1]) {
-            return `https://lh3.googleusercontent.com/d/${mOpen[1]}`;
-          }
+          if (val.includes("drive.google.com") && mOpen && mOpen[1]) return `https://lh3.googleusercontent.com/d/${mOpen[1]}`;
           return val;
         };
 
@@ -1400,30 +1332,24 @@
           const val = String(raw || "").trim();
           if (!val) return "";
           const mFile = val.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-          if (mFile && mFile[1]) {
-            return `https://docs.google.com/uc?export=download&id=${mFile[1]}`;
-          }
+          if (mFile && mFile[1]) return `https://docs.google.com/uc?export=download&id=${mFile[1]}`;
           const mOpen = val.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-          if (val.includes("drive.google.com") && mOpen && mOpen[1]) {
-            return `https://docs.google.com/uc?export=download&id=${mOpen[1]}`;
-          }
+          if (val.includes("drive.google.com") && mOpen && mOpen[1]) return `https://docs.google.com/uc?export=download&id=${mOpen[1]}`;
           return val;
         };
 
-        const bridePhotoRaw = pickByHeader([/fotowanita/, /foto.*bride/, /bride.*foto/, /foto.*wanita/, /wanita.*foto/, /imgwanita/, /mempelaiwanita.*foto/, /foto.*mempelaiwanita/], -1);
-        const groomPhotoRaw = pickByHeader([/fotopria/, /foto.*groom/, /groom.*foto/, /foto.*pria/, /pria.*foto/, /imgpria/, /mempelaipria.*foto/, /foto.*mempelaipria/], -1);
-        const coverPhotoRaw = pickByHeader([/fotocover/, /foto.*cover/, /cover.*foto/, /fotohero/, /hero.*foto/, /foto1/, /galeri1/, /foto.*utama/], -1);
+        const bridePhotoRaw = pickByHeader([/fotowanita/, /foto.*bride/, /bride.*foto/, /foto.*wanita/, /mempelaiwanita.*foto/], { allowUrl: true });
+        const groomPhotoRaw = pickByHeader([/fotopria/, /foto.*groom/, /groom.*foto/, /foto.*pria/, /mempelaipria.*foto/], { allowUrl: true });
+        const coverPhotoRaw = pickByHeader([/fotocover/, /foto.*cover/, /fotohero/, /foto1/, /galeri1/], { allowUrl: true });
 
-        const brideImgEl = document.getElementById("brideImg");
-        const groomImgEl = document.getElementById("groomImg");
-        if (bridePhotoRaw && brideImgEl) {
-          brideImgEl.src = normalizeMediaUrl(bridePhotoRaw);
+        if (bridePhotoRaw && document.getElementById("brideImg")) {
+          document.getElementById("brideImg").src = normalizeMediaUrl(bridePhotoRaw);
         }
-        if (groomPhotoRaw && groomImgEl) {
-          groomImgEl.src = normalizeMediaUrl(groomPhotoRaw);
+        if (groomPhotoRaw && document.getElementById("groomImg")) {
+          document.getElementById("groomImg").src = normalizeMediaUrl(groomPhotoRaw);
         }
 
-        const galleryColRaw = pickByHeader([/galeri/, /gallery/, /5foto/, /fotogaleri/, /foto.*galeri/, /album/, /dokumentasi/], -1);
+        const galleryColRaw = pickByHeader([/galeri/, /gallery/, /5foto/, /fotogaleri/, /album/, /dokumentasi/], { allowUrl: true });
         const splitGalleryTokens = galleryColRaw
           ? galleryColRaw.split(/[,\n;]+/).map((s) => s.trim()).filter(Boolean)
           : [];
@@ -1431,7 +1357,7 @@
         const galleryCells = allCells.filter((c) =>
           /foto|galeri|gallery|photo|gambar|img|album|dokumentasi/.test(c.header) ||
           /\.(jpg|jpeg|png|webp|gif)(\?|$)/i.test(c.val) ||
-          /drive\.google\.com|googleusercontent\.com|ibb\.co|imgur\.com|cloudinary|lh3\.googleusercontent\.com/.test(c.val)
+          /drive\.google\.com|googleusercontent\.com|ibb\.co|imgur\.com|cloudinary/.test(c.val)
         );
         const galleryUrls = (splitGalleryTokens.length > 0 ? splitGalleryTokens : galleryCells.map((c) => c.val))
           .map((u) => normalizeMediaUrl(u))
@@ -1445,66 +1371,40 @@
         }
 
         const collageImgs = document.querySelectorAll("#collageGrid img");
-        const galleryAnims = ["anim-left", "anim-right", "anim-down", "anim-back", "anim-zoom"];
         if (galleryUrls.length > 0 && collageImgs.length > 0) {
           collageImgs.forEach((imgEl, i) => {
-            const hasAnim = galleryAnims.some((cls) => imgEl.classList.contains(cls)) || imgEl.classList.contains("anim-rise");
-            if (!hasAnim) {
-              imgEl.classList.add(galleryAnims[i % galleryAnims.length]);
-            }
-            if (galleryUrls[i]) {
-              imgEl.src = galleryUrls[i];
-            }
+            if (galleryUrls[i]) imgEl.src = galleryUrls[i];
           });
         }
 
-        const musicMap = {
-          "menikahimu": "menikahimu.mp3",
-          "menuabersama": "menua-bersama.mp3",
-          "sampaijadidebu": "sampai-jadi-debu.mp3",
-          "aminpalingserius": "amin-paling-serius.mp3",
-          "marryyou": "marry-you.mp3",
-          "beautifulinwhite": "beautiful-in-white.mp3",
-          "birdscallyourname": "birds-call-your-name.mp3",
-          "jalaringtresna": "jalaring-tresna.mp3",
-          "kabagyan": "kabagyan.mp3",
-          "sekararum": "sekar-arum.mp3"
-        };
-
-        const musicRaw = pickByHeader([/musik/, /music/, /lagu/, /song/, /audio/, /backsound/, /mp3/], -1) ||
+        const musicRaw = pickByHeader([/musik/, /music/, /lagu/, /song/, /audio/, /backsound/, /mp3/], { allowUrl: true }) ||
           (allCells.find((c) => /musik|music|lagu|song|audio|backsound/.test(c.header) || /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(c.val)) || {}).val || "";
 
         if (musicRaw && audio) {
-          const mKey = slugify(musicRaw);
-          const mappedFile = musicMap[mKey] || musicRaw;
-          const audioSrc = normalizeAudioUrl(mappedFile);
-          audio.src = audioSrc;
-          if (songLabel) {
-            songLabel.textContent = musicRaw;
-          }
+          const isDirectAudio = isUrlLike(musicRaw) || /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(musicRaw);
+          if (isDirectAudio) audio.src = normalizeAudioUrl(musicRaw);
+          if (songLabel) songLabel.textContent = musicRaw;
           syncMusicUI();
         }
 
-        const s1 = pickByHeader([/awalpertemuan/, /story.*awal/, /lovestory.*1/], -1);
-        const s2 = pickByHeader([/perjalananbersama/, /story.*perjalanan/, /lovestory.*2/], -1);
-        const s3 = pickByHeader([/komitmen/, /story.*komitmen/, /lovestory.*3/], -1);
+        const s1 = pickByHeader([/awalpertemuan/, /story.*awal/, /lovestory.*1/]);
+        const s2 = pickByHeader([/perjalananbersama/, /story.*perjalanan/, /lovestory.*2/]);
+        const s3 = pickByHeader([/komitmen/, /story.*komitmen/, /lovestory.*3/]);
         if (s1 && document.getElementById("story1Text")) document.getElementById("story1Text").textContent = s1;
         if (s2 && document.getElementById("story2Text")) document.getElementById("story2Text").textContent = s2;
         if (s3 && document.getElementById("story3Text")) document.getElementById("story3Text").textContent = s3;
 
-        const giftAddrVal = pickByHeader([/alamatkado/, /kado.*alamat/, /alamatgift/, /alamatpengiriman/], -1);
+        const giftAddrVal = pickByHeader([/alamatkado/, /kado.*alamat/, /alamatgift/, /alamatpengiriman/]);
         if (giftAddrVal) {
           document.getElementById("giftAddress").innerHTML = `<strong>Alamat Kado:</strong> ${escapeHtml(giftAddrVal)}`;
         }
       } catch (_) {
-        // Tetap gunakan data default bila jaringan atau sheet tidak dapat diakses
+        // Tetap tampilkan halaman bila jaringan atau sheet gagal diakses
       } finally {
         finishHydration();
       }
     }
 
-
-    // Penanganan error media (foto & musik)
     if (audio) {
       audio.addEventListener("error", () => {
         isPlaying = false;

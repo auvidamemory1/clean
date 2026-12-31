@@ -380,7 +380,6 @@
     .env-pocket .tassel { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 16px; height: 52px; border-radius: 999px; background: linear-gradient(180deg, var(--gold) 0%, var(--accent) 55%, var(--accent-dark) 100%); }
     .env-seal-mini { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--gold); color: var(--accent-dark); font-size: 13px; display: grid; place-items: center; z-index: 5; }
 
-    /* Kotak tombol putih dengan warna aksen tema (tanpa kuning) */
     .player-bar { margin-top: 22px; text-align: center; position: relative; z-index: 5; }
     .player-controls { display: flex; justify-content: center; align-items: center; gap: 18px; }
     .player-controls button {
@@ -405,7 +404,6 @@
     .greet { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 24px; position: relative; z-index: 5; }
     .couple-row { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 18px; position: relative; z-index: 5; }
 
-    /* Ukuran & z-index foto + bingkai kembali seperti awal */
     .oval-frame-wrap { position: relative; width: 244px; height: 318px; display: grid; place-items: center; flex: 0 0 318px; z-index: 2; }
     .oval-photo {
       width: 150px; height: 218px; border-radius: 50%; overflow: hidden; background: var(--paper);
@@ -442,13 +440,6 @@
 
     .story-item { background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 14px 16px; margin-bottom: 12px; position: relative; z-index: 5; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
     .story-item h4 { font-size: 28px; color: var(--accent-dark); margin-bottom: 4px; }
-
-    .gallery-botanical {
-      position: absolute; bottom: -6px; width: 156px; height: auto;
-      pointer-events: none; z-index: 1; opacity: 0.42;
-    }
-    .gallery-botanical.left { left: -14px; }
-    .gallery-botanical.right { right: -14px; transform: scaleX(-1); }
 
     .collage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; position: relative; z-index: 5; }
     .collage .gallery-item { border: 2.5px solid #ffffff; border-radius: 6px; overflow: hidden; background: var(--paper); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14); }
@@ -562,7 +553,7 @@
       <div class="couple-row">
         <div class="oval-frame-wrap anim-left">
           <div class="oval-photo"><img id="brideImg" src="https://lh3.googleusercontent.com/d/1qKKL0uu0vdgH91EzB7b84wm46ccPluM0" alt="Kim Hye-yoon" /></div>
-          <img class="oval-wreath" src="frame-floral.png" alt="" aria-hidden="true" />
+          <img class="oval-wreath" src="frame-baroque.png" alt="" aria-hidden="true" />
         </div>
         <div class="couple-meta anim-right">
           <h3 class="script" id="brideName">Kim Hye-yoon</h3>
@@ -575,7 +566,7 @@
       <div class="couple-row">
         <div class="oval-frame-wrap anim-right">
           <div class="oval-photo"><img id="groomImg" src="https://lh3.googleusercontent.com/d/1bqn4tnWkiv3ZiABVkfRzCiwEyanF85qM" alt="Byeon Woo-seok" /></div>
-          <img class="oval-wreath" src="frame-floral.png" alt="" aria-hidden="true" />
+          <img class="oval-wreath" src="frame-baroque.png" alt="" aria-hidden="true" />
         </div>
         <div class="couple-meta anim-left">
           <h3 class="script" id="groomName">Byeon Woo-seok</h3>
@@ -650,20 +641,6 @@
     </section>
 
     <section id="sec-gallery" class="bg-wine-velvet">
-      <svg class="gallery-botanical left" viewBox="0 0 180 160" aria-hidden="true">
-        <path d="M8 152 Q54 114 98 62 M44 118 Q34 86 58 66 M68 92 Q96 92 114 70 M86 72 Q82 42 106 24" fill="none" stroke="var(--accent-dark)" stroke-width="3" stroke-linecap="round"/>
-        <ellipse cx="46" cy="84" rx="18" ry="8" transform="rotate(-38 46 84)" fill="var(--accent)"/>
-        <ellipse cx="86" cy="86" rx="19" ry="8.5" transform="rotate(14 86 86)" fill="var(--gold)"/>
-        <ellipse cx="102" cy="40" rx="18" ry="8" transform="rotate(-46 102 40)" fill="var(--accent)"/>
-        <ellipse cx="122" cy="64" rx="15" ry="7" transform="rotate(-12 122 64)" fill="var(--gold)"/>
-      </svg>
-      <svg class="gallery-botanical right" viewBox="0 0 180 160" aria-hidden="true">
-        <path d="M8 152 Q54 114 98 62 M44 118 Q34 86 58 66 M68 92 Q96 92 114 70 M86 72 Q82 42 106 24" fill="none" stroke="var(--accent-dark)" stroke-width="3" stroke-linecap="round"/>
-        <ellipse cx="46" cy="84" rx="18" ry="8" transform="rotate(-38 46 84)" fill="var(--accent)"/>
-        <ellipse cx="86" cy="86" rx="19" ry="8.5" transform="rotate(14 86 86)" fill="var(--gold)"/>
-        <ellipse cx="102" cy="40" rx="18" ry="8" transform="rotate(-46 102 40)" fill="var(--accent)"/>
-        <ellipse cx="122" cy="64" rx="15" ry="7" transform="rotate(-12 122 64)" fill="var(--gold)"/>
-      </svg>
       <h2 class="title script anim-rise">Gallery</h2>
       <div class="collage diamond-layout" id="collageGrid"></div>
     </section>

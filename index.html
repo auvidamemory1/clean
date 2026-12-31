@@ -228,8 +228,16 @@
 
     .bg-curtain {
       background-color: var(--bg);
-      background-image: var(--pattern);
-      background-size: var(--pattern-size);
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.045) 0px,
+          rgba(255, 255, 255, 0.16) 14px,
+          rgba(0, 0, 0, 0.055) 28px,
+          rgba(255, 255, 255, 0.08) 42px
+        ),
+        var(--pattern);
+      background-size: auto, var(--pattern-size);
     }
     #sec-verse.bg-curtain::before {
       content: "";
@@ -480,11 +488,11 @@
 
     .anim-rise, .anim-down, .anim-left, .anim-right, .anim-zoom, .anim-back {
       opacity: 0;
-      transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.35s ease;
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease;
       will-change: transform, opacity;
     }
-    .anim-rise, .anim-left, .anim-zoom { transform: scale(0.88); }
-    .anim-down, .anim-right, .anim-back { transform: scale(1.12); }
+    .anim-rise, .anim-left, .anim-zoom { transform: scale(0.82); }
+    .anim-down, .anim-right, .anim-back { transform: scale(1.16); }
     .anim-rise.in, .anim-down.in, .anim-left.in, .anim-right.in, .anim-zoom.in, .anim-back.in {
       opacity: 1;
       transform: scale(1);
@@ -551,32 +559,33 @@
     .couple-row.reverse { flex-direction: column; text-align: center; }
     .oval-photo {
       position: relative;
-      width: 196px;
-      height: 264px;
-      flex: 0 0 196px;
+      width: 224px;
+      height: 300px;
+      flex: 0 0 224px;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin: 6px auto;
     }
     .oval-photo::after {
       content: "";
       position: absolute;
-      inset: -14px;
-      background: url("frame-floral.png") center / 100% 100% no-repeat;
+      inset: -8px;
+      background: url("frame-floral.png") center / contain no-repeat;
       filter: var(--floral-filter);
       pointer-events: none;
       z-index: 3;
     }
     .oval-photo img {
-      width: 168px;
-      height: 224px;
+      width: 132px;
+      height: 196px;
       object-fit: cover;
       object-position: center 12%;
       border-radius: 50%;
       display: block;
       position: relative;
       z-index: 2;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
       background: var(--paper);
     }
     .couple-meta h3 { font-size: 38px; color: var(--accent-dark); line-height: 1.05; }
@@ -1052,11 +1061,11 @@
 
       if (cleanUrls.length === 5) {
         container.innerHTML = `<div class="polaroid-stack">${cleanUrls
-          .map((u, idx) => `<div class="polaroid-item p${idx + 1} anim-zoom in"><img src="${escapeHtml(u)}" alt="Galeri ${idx + 1}" /></div>`)
+          .map((u, idx) => `<div class="polaroid-item p${idx + 1} anim-zoom"><img src="${escapeHtml(u)}" alt="Galeri ${idx + 1}" /></div>`)
           .join("")}</div>`;
       } else {
         container.innerHTML = `<div class="collage count-${cleanUrls.length}">${cleanUrls
-          .map((u, idx) => `<img class="anim-zoom in" src="${escapeHtml(u)}" alt="Galeri ${idx + 1}" />`)
+          .map((u, idx) => `<img class="anim-zoom" src="${escapeHtml(u)}" alt="Galeri ${idx + 1}" />`)
           .join("")}</div>`;
       }
 
@@ -1065,6 +1074,9 @@
           img.style.background = "var(--soft-box)";
         });
       });
+      if (window._animObserver) {
+        container.querySelectorAll(".anim-zoom").forEach((el) => window._animObserver.observe(el));
+      }
     }
     renderGallery(DEFAULT_GALLERY);
 
@@ -1200,14 +1212,14 @@
     // Scroll reveal observer
     const animTargets = document.querySelectorAll(".anim-rise, .anim-down, .anim-left, .anim-right, .anim-zoom, .anim-back");
     if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((entries) => {
+      const io = window._animObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("in");
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: "0px 0px -15px 0px" });
+      }, { threshold: 0.02, rootMargin: "0px 0px -5px 0px" });
       animTargets.forEach((el) => io.observe(el));
 
       if (verseLetter) {

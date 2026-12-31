@@ -22,7 +22,7 @@
       --pattern: radial-gradient(rgba(107, 130, 71, 0.12) 1.2px, transparent 1.2px);
       --pattern-size: 24px 24px; --radius-card: 16px;
       --frame-ring: inset 0 0 0 1px rgba(158, 171, 109, 0.35);
-      --floral-filter: hue-rotate(128deg) saturate(0.62) brightness(1.05);
+      --wreath-filter: hue-rotate(12deg) saturate(1.28) brightness(0.72) contrast(1.08);
     }
 
     :root[data-theme="pink"], body[data-theme="pink"] {
@@ -38,7 +38,7 @@
       --pattern: radial-gradient(circle at 20% 20%, rgba(207, 150, 170, 0.16) 0, transparent 42%);
       --pattern-size: 100% 100%; --radius-card: 22px;
       --frame-ring: inset 0 0 0 1px rgba(207, 150, 170, 0.35);
-      --floral-filter: hue-rotate(-14deg) saturate(0.88) brightness(1.12);
+      --wreath-filter: hue-rotate(192deg) saturate(1.35) brightness(0.68) contrast(1.1);
     }
 
     :root[data-theme="coklat"], body[data-theme="coklat"] {
@@ -54,7 +54,7 @@
       --pattern: radial-gradient(rgba(117, 91, 76, 0.2) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 16px;
       --frame-ring: inset 0 0 0 1px rgba(117, 91, 76, 0.22);
-      --floral-filter: hue-rotate(42deg) saturate(0.65) brightness(1.05);
+      --wreath-filter: sepia(0.55) hue-rotate(-14deg) saturate(1.25) brightness(0.66) contrast(1.12);
     }
 
     :root[data-theme="birumuda"], body[data-theme="birumuda"] {
@@ -70,7 +70,7 @@
       --pattern: radial-gradient(circle at 50% 0%, rgba(150, 183, 207, 0.22) 0, transparent 58%);
       --pattern-size: 100% 100%; --radius-card: 16px;
       --frame-ring: inset 0 0 0 1px rgba(150, 183, 207, 0.34);
-      --floral-filter: hue-rotate(168deg) saturate(0.58) brightness(1.12);
+      --wreath-filter: hue-rotate(48deg) saturate(1.2) brightness(0.72) contrast(1.08);
     }
 
     :root[data-theme="birutua"], body[data-theme="birutua"] {
@@ -86,7 +86,7 @@
       --pattern: radial-gradient(rgba(57, 81, 137, 0.2) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 16px;
       --frame-ring: inset 0 0 0 1px rgba(57, 81, 137, 0.22);
-      --floral-filter: hue-rotate(242deg) saturate(0.65) brightness(1.05);
+      --wreath-filter: hue-rotate(74deg) saturate(1.3) brightness(0.62) contrast(1.12);
     }
 
     :root[data-theme="kuning"], body[data-theme="kuning"] {
@@ -102,7 +102,7 @@
       --pattern: radial-gradient(rgba(134, 117, 60, 0.2) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 16px;
       --frame-ring: inset 0 0 0 1px rgba(134, 117, 60, 0.22);
-      --floral-filter: hue-rotate(66deg) saturate(0.65) brightness(1.05);
+      --wreath-filter: sepia(0.45) hue-rotate(-8deg) saturate(1.35) brightness(0.74) contrast(1.08);
     }
 
     :root[data-theme="ungu"], body[data-theme="ungu"] {
@@ -118,7 +118,7 @@
       --pattern: radial-gradient(rgba(122, 72, 112, 0.2) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 16px;
       --frame-ring: inset 0 0 0 1px rgba(122, 72, 112, 0.22);
-      --floral-filter: hue-rotate(332deg) saturate(0.65) brightness(1.05);
+      --wreath-filter: hue-rotate(138deg) saturate(1.32) brightness(0.64) contrast(1.12);
     }
 
     :root[data-theme="abu"], body[data-theme="abu"] {
@@ -134,7 +134,7 @@
       --pattern: radial-gradient(rgba(91, 99, 103, 0.2) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 16px;
       --frame-ring: inset 0 0 0 1px rgba(91, 99, 103, 0.22);
-      --floral-filter: hue-rotate(220deg) saturate(0.65) brightness(1.05);
+      --wreath-filter: grayscale(0.75) saturate(0.55) brightness(0.64) contrast(1.14);
     }
 
     :root[data-theme="merah"], body[data-theme="merah"] {
@@ -150,7 +150,7 @@
       --pattern: radial-gradient(rgba(139, 65, 80, 0.2) 1px, transparent 1px);
       --pattern-size: 22px 22px; --radius-card: 16px;
       --frame-ring: inset 0 0 0 1px rgba(139, 65, 80, 0.22);
-      --floral-filter: hue-rotate(8deg) saturate(0.65) brightness(1.05);
+      --wreath-filter: hue-rotate(174deg) saturate(1.42) brightness(0.6) contrast(1.14);
     }
 
     :root[data-theme="cream"], body[data-theme="cream"] {
@@ -166,7 +166,7 @@
       --pattern: radial-gradient(rgba(182, 135, 78, 0.16) 1px, transparent 1px);
       --pattern-size: 20px 20px; --radius-card: 18px;
       --frame-ring: inset 0 0 0 1px rgba(217, 188, 146, 0.45);
-      --floral-filter: hue-rotate(28deg) saturate(0.45) brightness(1.22);
+      --wreath-filter: sepia(0.5) hue-rotate(-10deg) saturate(1.25) brightness(0.74) contrast(1.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -535,12 +535,54 @@
     .cd span { font-size: 11px; color: var(--muted); }
 
     .bismillah { text-align: center; font-size: 26px; color: var(--ink); margin-bottom: 10px; position: relative; z-index: 5; }
-    .greet { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 28px; position: relative; z-index: 5; }
-    .couple-row { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; margin-bottom: 16px; position: relative; z-index: 5; }
-    .oval-photo { width: 148px; height: 192px; flex: 0 0 148px; padding: 6px; border-radius: 999px; border: 2px dashed var(--gold); background: var(--paper); box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
-    .oval-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; border-radius: 999px; display: block; }
+    .greet { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 24px; position: relative; z-index: 5; }
+    .couple-row { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 18px; position: relative; z-index: 5; }
+
+    /* Bingkai oval bunga & daun di sekeliling foto mempelai (tidak menutupi teks) */
+    .oval-frame-wrap {
+      position: relative;
+      width: 244px;
+      height: 318px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 318px;
+      z-index: 2;
+    }
+    .oval-photo {
+      width: 150px;
+      height: 218px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.72), 0 10px 22px rgba(0, 0, 0, 0.14);
+      position: relative;
+      z-index: 1;
+    }
+    .oval-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+    .oval-wreath {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 3;
+      filter: var(--wreath-filter) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.22));
+      mix-blend-mode: multiply;
+    }
+    .couple-meta {
+      position: relative;
+      z-index: 5;
+      margin-top: 4px;
+    }
     .couple-meta h3 { font-size: 38px; color: var(--accent-dark); line-height: 1.05; }
-    .amp { text-align: center; font-size: 46px; color: var(--accent); margin: 4px 0 12px; position: relative; z-index: 5; }
+    .amp { text-align: center; font-size: 46px; color: var(--accent); margin: 2px 0 10px; position: relative; z-index: 5; }
 
     .date-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; text-align: center; gap: 10px; margin: 12px 0 22px; position: relative; z-index: 5; }
     .date-grid .big-day { font-size: 52px; font-weight: 600; color: var(--accent-dark); line-height: 1; padding: 0 14px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
@@ -597,41 +639,20 @@
       justify-items: center;
     }
     .collage.diamond-layout .gallery-item.pos-top {
-      grid-column: 2;
-      grid-row: 1;
-      width: 64%;
-      aspect-ratio: 9 / 16;
-      max-height: 185px;
+      grid-column: 2; grid-row: 1; width: 64%; aspect-ratio: 9 / 16; max-height: 185px;
     }
     .collage.diamond-layout .gallery-item.pos-left {
-      grid-column: 1;
-      grid-row: 2;
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      max-height: 210px;
+      grid-column: 1; grid-row: 2; width: 100%; aspect-ratio: 9 / 16; max-height: 210px;
     }
     .collage.diamond-layout .gallery-item.pos-center {
-      grid-column: 2;
-      grid-row: 2;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      max-height: 280px;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
-      z-index: 2;
+      grid-column: 2; grid-row: 2; width: 100%; aspect-ratio: 3 / 4; max-height: 280px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22); z-index: 2;
     }
     .collage.diamond-layout .gallery-item.pos-right {
-      grid-column: 3;
-      grid-row: 2;
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      max-height: 210px;
+      grid-column: 3; grid-row: 2; width: 100%; aspect-ratio: 9 / 16; max-height: 210px;
     }
     .collage.diamond-layout .gallery-item.pos-bottom {
-      grid-column: 2;
-      grid-row: 3;
-      width: 64%;
-      aspect-ratio: 9 / 16;
-      max-height: 185px;
+      grid-column: 2; grid-row: 3; width: 64%; aspect-ratio: 9 / 16; max-height: 185px;
     }
 
     .closing-wrap { padding: 46px 20px 34px; text-align: center; position: relative; z-index: 5; }
@@ -725,7 +746,10 @@
       <p class="greet anim-left">Dengan memohon rahmat &amp; ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada pernikahan:</p>
 
       <div class="couple-row">
-        <div class="oval-photo anim-left"><img id="brideImg" src="https://lh3.googleusercontent.com/d/1qKKL0uu0vdgH91EzB7b84wm46ccPluM0" alt="Kim Hye-yoon" /></div>
+        <div class="oval-frame-wrap anim-left">
+          <div class="oval-photo"><img id="brideImg" src="https://lh3.googleusercontent.com/d/1qKKL0uu0vdgH91EzB7b84wm46ccPluM0" alt="Kim Hye-yoon" /></div>
+          <img class="oval-wreath" src="1001347303.png" alt="" aria-hidden="true" />
+        </div>
         <div class="couple-meta anim-right">
           <h3 class="script" id="brideName">Kim Hye-yoon</h3>
           <p class="muted" id="brideParents">Putri dari Bpk. Kim Tae-ho &amp; Ibu Jung So-yeon</p>
@@ -735,7 +759,10 @@
       <div class="amp script anim-zoom">&amp;</div>
 
       <div class="couple-row">
-        <div class="oval-photo anim-right"><img id="groomImg" src="https://lh3.googleusercontent.com/d/1bqn4tnWkiv3ZiABVkfRzCiwEyanF85qM" alt="Byeon Woo-seok" /></div>
+        <div class="oval-frame-wrap anim-right">
+          <div class="oval-photo"><img id="groomImg" src="https://lh3.googleusercontent.com/d/1bqn4tnWkiv3ZiABVkfRzCiwEyanF85qM" alt="Byeon Woo-seok" /></div>
+          <img class="oval-wreath" src="1001347303.png" alt="" aria-hidden="true" />
+        </div>
         <div class="couple-meta anim-left">
           <h3 class="script" id="groomName">Byeon Woo-seok</h3>
           <p class="muted" id="groomParents">Putra dari Bpk. Byeon Jin-woo &amp; Ibu Han Min-ji</p>
@@ -930,11 +957,7 @@
 
     const escapeHtml = (str) =>
       String(str || "").replace(/[&<>"']/g, (ch) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[ch]));
 
     const wNameInput = document.getElementById("wName");
@@ -945,15 +968,10 @@
 
     const firstWord = (name) => String(name || "").trim().split(/\s+/)[0] || "";
     const hasCoupleSeparator = (str) =>
-      /(&|\bdan\b|\band\b|\bwith\b|[+/])/i.test(str) ||
-      /\S+\s*-\s*\S+/.test(str);
+      /(&|\bdan\b|\band\b|\bwith\b|[+/])/i.test(str) || /\S+\s*-\s*\S+/.test(str);
 
     function splitCoupleThreeLines(coverTitle, brideName, groomName) {
-      const cleanCover = String(coverTitle || "")
-        .trim()
-        .replace(/\s+(dan|and|with)\s+/gi, "&")
-        .replace(/\s+/g, " ");
-
+      const cleanCover = String(coverTitle || "").trim().replace(/\s+(dan|and|with)\s+/gi, "&").replace(/\s+/g, " ");
       if (cleanCover && hasCoupleSeparator(cleanCover)) {
         const parts = cleanCover.split(/\s*(?:&|\+|\/)\s*/).map((p) => p.trim()).filter(Boolean);
         if (parts.length >= 2) return { first: parts[0], second: parts[1] };
@@ -962,10 +980,7 @@
       const bFirst = firstWord(brideName);
       const gFirst = firstWord(groomName);
       if (bFirst && gFirst) return { first: bFirst, second: gFirst };
-      return {
-        first: String(brideName || cleanCover || "Hye-yoon").trim(),
-        second: String(groomName || "Woo-seok").trim()
-      };
+      return { first: String(brideName || cleanCover || "Hye-yoon").trim(), second: String(groomName || "Woo-seok").trim() };
     }
 
     function renderThreeTierCoverTitle(el, pair) {
@@ -1005,9 +1020,7 @@
             });
           }, { threshold: 0.1, rootMargin: "0px 0px -15px 0px" });
         }
-        targets.forEach((el) => {
-          if (!el.classList.contains("in")) revealObserver.observe(el);
-        });
+        targets.forEach((el) => { if (!el.classList.contains("in")) revealObserver.observe(el); });
       } else {
         targets.forEach((el) => el.classList.add("in"));
       }
@@ -1047,21 +1060,15 @@
           grid.appendChild(box);
         });
       }
-
-      grid.querySelectorAll("img").forEach((img) => {
-        img.addEventListener("error", () => { img.style.background = "rgba(0,0,0,0.06)"; });
-      });
       observeAnimations(grid);
     }
-
     renderGallery(DEFAULT_GALLERY_URLS);
 
     function extractTimeOnly(raw) {
       const s = String(raw || "").trim();
       if (!s) return "";
       const m = s.match(/(?:pukul|jam)?\s*(\d{1,2}[:.]\d{2}(?:\s*(?:–|-|s\/d|sampai)\s*\d{1,2}[:.]\d{2})?(?:\s*(?:WIB|WITA|WIT|selesai))?)/i);
-      if (m && m[1]) return `Pukul ${m[1].trim()}`;
-      return s;
+      return m && m[1] ? `Pukul ${m[1].trim()}` : s;
     }
 
     function updateEventLocations(venue1, map1, venue2, map2) {
@@ -1079,12 +1086,7 @@
       const resepsiMapLink = document.getElementById("resepsiMapLink");
       const singleMapLink = document.getElementById("mapLink");
 
-      const makeMapsUrl = (addr, link) => {
-        if (link) return link;
-        if (!addr) return "#";
-        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
-      };
-
+      const makeMapsUrl = (addr, link) => link || (addr ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}` : "#");
       const hasSecondAddress = Boolean(v2 && v2.toLowerCase() !== v1.toLowerCase()) || Boolean(m2 && m2 !== m1);
 
       if (v1 && akadVenueEl) akadVenueEl.textContent = v1;
@@ -1115,34 +1117,16 @@
       if (toggleMusicBtn) toggleMusicBtn.textContent = isPlaying ? "⏸" : "▶";
       if (musicBtn) musicBtn.textContent = isPlaying ? "⏸" : "♪";
     }
-
     async function setMusicState(play) {
       if (!audio || !audio.getAttribute("src")) return;
-      if (play) {
-        try { await audio.play(); isPlaying = true; } catch (_) { isPlaying = false; }
-      } else {
-        audio.pause();
-        isPlaying = false;
-      }
+      if (play) { try { await audio.play(); isPlaying = true; } catch (_) { isPlaying = false; } }
+      else { audio.pause(); isPlaying = false; }
       syncMusicUI();
     }
-
     if (musicBtn) musicBtn.addEventListener("click", () => setMusicState(!isPlaying));
     if (toggleMusicBtn) toggleMusicBtn.addEventListener("click", () => setMusicState(!isPlaying));
-    if (prevMusicBtn) {
-      prevMusicBtn.addEventListener("click", () => {
-        if (!audio) return;
-        audio.currentTime = 0;
-        setMusicState(true);
-      });
-    }
-    if (loopMusicBtn) {
-      loopMusicBtn.addEventListener("click", () => {
-        if (!audio) return;
-        audio.loop = !audio.loop;
-        loopMusicBtn.style.opacity = audio.loop ? "1" : "0.5";
-      });
-    }
+    if (prevMusicBtn) prevMusicBtn.addEventListener("click", () => { if (audio) { audio.currentTime = 0; setMusicState(true); } });
+    if (loopMusicBtn) loopMusicBtn.addEventListener("click", () => { if (audio) { audio.loop = !audio.loop; loopMusicBtn.style.opacity = audio.loop ? "1" : "0.5"; } });
 
     const coverEl = document.getElementById("cover");
     const openBtn = document.getElementById("openBtn");
@@ -1155,7 +1139,6 @@
       verseLetter.classList.remove("letter-out");
       setTimeout(() => verseLetter.classList.add("letter-out"), 160);
     }
-
     function openInvitation() {
       if (openingStarted) return;
       openingStarted = true;
@@ -1170,16 +1153,13 @@
         }, 560);
       }, 420);
     }
-
     if (openBtn) openBtn.addEventListener("click", openInvitation);
     if (envelopeStage) envelopeStage.addEventListener("click", openInvitation);
 
     if (verseLetter && "IntersectionObserver" in window) {
       const letterIo = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && (!coverEl || coverEl.classList.contains("hide"))) {
-            entry.target.classList.add("letter-out");
-          }
+          if (entry.isIntersecting && (!coverEl || coverEl.classList.contains("hide"))) entry.target.classList.add("letter-out");
         });
       }, { threshold: 0.25 });
       letterIo.observe(verseLetter);
@@ -1190,12 +1170,8 @@
       document.querySelectorAll(".copyBtn").forEach((btn) => {
         btn.onclick = async () => {
           const val = btn.dataset.copy || "";
-          try {
-            await navigator.clipboard.writeText(val);
-            if (giftMsg) giftMsg.textContent = `Nomor rekening ${val} berhasil disalin.`;
-          } catch (_) {
-            if (giftMsg) giftMsg.textContent = `Salin manual nomor rekening: ${val}`;
-          }
+          try { await navigator.clipboard.writeText(val); if (giftMsg) giftMsg.textContent = `Nomor rekening ${val} berhasil disalin.`; }
+          catch (_) { if (giftMsg) giftMsg.textContent = `Salin manual nomor rekening: ${val}`; }
         };
       });
     }
@@ -1211,11 +1187,7 @@
     const WISHES_PER_PAGE = 5;
     let visibleWishCount = WISHES_PER_PAGE;
     let savedWishes = [];
-
-    try {
-      const raw = localStorage.getItem(WISHES_STORAGE_KEY);
-      if (raw) savedWishes = JSON.parse(raw);
-    } catch (_) { savedWishes = []; }
+    try { const raw = localStorage.getItem(WISHES_STORAGE_KEY); if (raw) savedWishes = JSON.parse(raw); } catch (_) {}
 
     function renderWishes() {
       if (!wishList) return;
@@ -1226,18 +1198,10 @@
         item.innerHTML = `<strong>${escapeHtml(w.name)}</strong><span class="muted">${escapeHtml(w.status)}</span><p>${escapeHtml(w.text)}</p>`;
         wishList.appendChild(item);
       });
-      if (wishesMoreWrap) {
-        wishesMoreWrap.style.display = savedWishes.length > visibleWishCount ? "block" : "none";
-      }
+      if (wishesMoreWrap) wishesMoreWrap.style.display = savedWishes.length > visibleWishCount ? "block" : "none";
     }
     renderWishes();
-
-    if (loadMoreWishesBtn) {
-      loadMoreWishesBtn.addEventListener("click", () => {
-        visibleWishCount += WISHES_PER_PAGE;
-        renderWishes();
-      });
-    }
+    if (loadMoreWishesBtn) loadMoreWishesBtn.addEventListener("click", () => { visibleWishCount += WISHES_PER_PAGE; renderWishes(); });
 
     if (wishForm && wishList) {
       wishForm.addEventListener("submit", (e) => {
@@ -1246,13 +1210,10 @@
         const status = (wStatusInput && wStatusInput.value || "").trim();
         const text = (wTextInput && wTextInput.value || "").trim();
         if (!name || !status || !text) return;
-
         savedWishes.unshift({ name, status, text, createdAt: Date.now() });
         try { localStorage.setItem(WISHES_STORAGE_KEY, JSON.stringify(savedWishes)); } catch (_) {}
-
         visibleWishCount = Math.max(WISHES_PER_PAGE, visibleWishCount);
         renderWishes();
-
         wishForm.reset();
         if (to && wNameInput) wNameInput.value = to;
       });
@@ -1275,19 +1236,15 @@
       const clean = slugify(rawTheme || "");
       if (!clean) return "";
       if (ALL_THEMES[clean]) return ALL_THEMES[clean];
-      for (const [k, v] of Object.entries(ALL_THEMES)) {
-        if (clean.includes(k)) return v;
-      }
+      for (const [k, v] of Object.entries(ALL_THEMES)) { if (clean.includes(k)) return v; }
       return "";
     }
-
     function applyThemeByName(rawTheme) {
       const chosen = resolveThemeKey(rawTheme);
       if (!chosen) return;
       document.documentElement.setAttribute("data-theme", chosen);
       document.body.setAttribute("data-theme", chosen);
     }
-
     if (themeOverride) applyThemeByName(themeOverride);
 
     function renderBanks(banksList) {
@@ -1302,7 +1259,6 @@
       `).join("");
       bindCopyButtons();
     }
-
     function parseBankCell(raw) {
       const s = String(raw || "").trim();
       if (!s) return null;
@@ -1336,15 +1292,12 @@
           if (c.f && typeof c.v === "string" && c.v.startsWith("Date(")) return String(c.f).trim();
           return String((c.f != null && c.f !== "" ? c.f : c.v) ?? "").trim();
         };
-
         const headerMap = {};
         cols.forEach((col, idx) => {
           const h = slugify((col && (col.label || col.id)) || "");
           if (h && !(h in headerMap)) headerMap[h] = idx;
         });
-
-        const rowHasAnyValue = (r) => r && Array.isArray(r.c) && r.c.some((_, idx) => Boolean(cellVal(r, idx)));
-        const validRows = rows.filter(rowHasAnyValue);
+        const validRows = rows.filter((r) => r && Array.isArray(r.c) && r.c.some((_, idx) => Boolean(cellVal(r, idx))));
         if (!validRows.length) return;
 
         const rowMatchesSlug = (r, key) => {
@@ -1361,19 +1314,16 @@
             return false;
           });
         };
-
-        let chosenRow = validRows.find((r) => rowMatchesSlug(r, lookupKey)) ||
-                        validRows.find((r) => slugify(cellVal(r, 4)) === "clean") ||
-                        validRows[validRows.length - 1];
+        const chosenRow = validRows.find((r) => rowMatchesSlug(r, lookupKey)) ||
+                          validRows.find((r) => slugify(cellVal(r, 4)) === "clean") ||
+                          validRows[validRows.length - 1];
 
         const pickByHeader = (patterns, fallbackIdx = -1, { allowUrl = false } = {}) => {
           for (const pat of patterns) {
             for (const [hKey, cIdx] of Object.entries(headerMap)) {
               if (pat.test(hKey)) {
                 const v = cellVal(chosenRow, cIdx);
-                if (!v) continue;
-                if (!allowUrl && isUrlLike(v)) continue;
-                return v;
+                if (v && (allowUrl || !isUrlLike(v))) return v;
               }
             }
           }
@@ -1397,19 +1347,15 @@
         const formattedTitle = [coverPair.first, coverPair.second].filter(Boolean).join(" & ");
         if (formattedTitle) {
           document.title = `The Wedding Of ${formattedTitle}`;
-          const ct = document.getElementById("coverTitle");
-          const clt = document.getElementById("closingTitle");
-          if (ct) renderThreeTierCoverTitle(ct, coverPair);
-          if (clt) clt.textContent = formattedTitle;
+          renderThreeTierCoverTitle(document.getElementById("coverTitle"), coverPair);
+          document.getElementById("closingTitle").textContent = formattedTitle;
         }
 
         const formatParentsText = (raw, rolePrefix) => {
           const clean = String(raw || "").trim().replace(/\s+/g, " ");
           if (!clean) return "";
-          if (/^(putri|putra|anak)\s+(dari|ke)\b/i.test(clean)) return clean;
-          return `${rolePrefix} ${clean}`;
+          return /^(putri|putra|anak)\s+(dari|ke)\b/i.test(clean) ? clean : `${rolePrefix} ${clean}`;
         };
-
         if (brideNameVal) document.getElementById("brideName").textContent = brideNameVal;
         if (brideParentsVal) document.getElementById("brideParents").textContent = formatParentsText(brideParentsVal, "Putri dari");
         if (groomNameVal) document.getElementById("groomName").textContent = groomNameVal;
@@ -1422,36 +1368,26 @@
         const map1Val = pickByHeader([/linkgooglemaps$/, /linkgooglemaps/, /googlemaps/, /maps/], 16, { allowUrl: true });
         const venue2Val = pickByHeader([/alamat2/], 17);
         const map2Val = pickByHeader([/maps2/, /linkgooglemaps2/, /googlemaps2/], 18, { allowUrl: true });
-
         updateEventLocations(venue1Val, map1Val, venue2Val, map2Val);
 
         const monthNamesId = {
-          januari: { idx: 0, label: "JANUARI" }, februari: { idx: 1, label: "FEBRUARI" },
-          maret: { idx: 2, label: "MARET" }, april: { idx: 3, label: "APRIL" },
-          mei: { idx: 4, label: "MEI" }, juni: { idx: 5, label: "JUNI" },
-          juli: { idx: 6, label: "JULI" }, agustus: { idx: 7, label: "AGUSTUS" },
-          september: { idx: 8, label: "SEPTEMBER" }, oktober: { idx: 9, label: "OKTOBER" },
-          november: { idx: 10, label: "NOVEMBER" }, desember: { idx: 11, label: "DESEMBER" }
+          januari: { idx: 0, label: "JANUARI" }, februari: { idx: 1, label: "FEBRUARI" }, maret: { idx: 2, label: "MARET" },
+          april: { idx: 3, label: "APRIL" }, mei: { idx: 4, label: "MEI" }, juni: { idx: 5, label: "JUNI" },
+          juli: { idx: 6, label: "JULI" }, agustus: { idx: 7, label: "AGUSTUS" }, september: { idx: 8, label: "SEPTEMBER" },
+          oktober: { idx: 9, label: "OKTOBER" }, november: { idx: 10, label: "NOVEMBER" }, desember: { idx: 11, label: "DESEMBER" }
         };
-
-        const dateSource = weddingDateVal || akadDetailVal || "";
-        const mDate = dateSource.match(/(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})/);
+        const mDate = (weddingDateVal || akadDetailVal || "").match(/(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})/);
         if (mDate) {
-          const dayNum = parseInt(mDate[1], 10);
-          const monthKey = mDate[2].toLowerCase();
-          const yearNum = parseInt(mDate[3], 10);
+          const dayNum = parseInt(mDate[1], 10), monthKey = mDate[2].toLowerCase(), yearNum = parseInt(mDate[3], 10);
           if (document.getElementById("bigDay")) document.getElementById("bigDay").firstChild.nodeValue = pad2(dayNum);
           if (document.getElementById("bigYear")) document.getElementById("bigYear").textContent = String(yearNum);
           if (monthNamesId[monthKey]) {
             if (document.getElementById("eventMonth")) document.getElementById("eventMonth").textContent = monthNamesId[monthKey].label;
             const timeMatch = (akadDetailVal || "").match(/(\d{1,2})[:.](\d{2})/);
-            const hr = timeMatch ? parseInt(timeMatch[1], 10) : 9;
-            const mn = timeMatch ? parseInt(timeMatch[2], 10) : 0;
-            const parsedTarget = new Date(yearNum, monthNamesId[monthKey].idx, dayNum, hr, mn, 0).getTime();
+            const parsedTarget = new Date(yearNum, monthNamesId[monthKey].idx, dayNum, timeMatch ? parseInt(timeMatch[1], 10) : 9, timeMatch ? parseInt(timeMatch[2], 10) : 0, 0).getTime();
             if (!Number.isNaN(parsedTarget)) { targetMs = parsedTarget; updateCountdown(); }
           }
         }
-
         if (weddingDateVal) {
           document.getElementById("akadDateFull").textContent = weddingDateVal;
           document.getElementById("resepsiDateFull").textContent = weddingDateVal;
@@ -1472,9 +1408,9 @@
         const s1 = pickByHeader([/awalpertemuan/, /lovestorysingkatawal/], 19);
         const s2 = pickByHeader([/perjalananbersama/, /lovestorysingkatperjalanan/], 20);
         const s3 = pickByHeader([/komitmen/, /lovestorysingkatkomitmen/], 21);
-        if (s1 && document.getElementById("story1Text")) document.getElementById("story1Text").textContent = s1;
-        if (s2 && document.getElementById("story2Text")) document.getElementById("story2Text").textContent = s2;
-        if (s3 && document.getElementById("story3Text")) document.getElementById("story3Text").textContent = s3;
+        if (s1) document.getElementById("story1Text").textContent = s1;
+        if (s2) document.getElementById("story2Text").textContent = s2;
+        if (s3) document.getElementById("story3Text").textContent = s3;
 
         const normalizeMediaUrl = (raw) => {
           const val = String(raw || "").trim();
@@ -1485,7 +1421,6 @@
           if (val.includes("drive.google.com") && mOpen && mOpen[1]) return `https://lh3.googleusercontent.com/d/${mOpen[1]}`;
           return val;
         };
-
         const normalizeAudioUrl = (raw) => {
           const val = String(raw || "").trim();
           if (!val) return "";
@@ -1501,13 +1436,12 @@
         const groomPhotoRaw = pickByHeader([/fotomempelaipria/, /fotopria/], 24, { allowUrl: true });
         const galleryColRaw = pickByHeader([/fotogaleriupload/, /fotogaleri/, /galeri/], 25, { allowUrl: true });
 
-        if (bridePhotoRaw && document.getElementById("brideImg")) document.getElementById("brideImg").src = normalizeMediaUrl(bridePhotoRaw);
-        if (groomPhotoRaw && document.getElementById("groomImg")) document.getElementById("groomImg").src = normalizeMediaUrl(groomPhotoRaw);
+        if (bridePhotoRaw) document.getElementById("brideImg").src = normalizeMediaUrl(bridePhotoRaw);
+        if (groomPhotoRaw) document.getElementById("groomImg").src = normalizeMediaUrl(groomPhotoRaw);
 
         const galleryUrls = galleryColRaw
           ? galleryColRaw.split(/[,\n;]+/).map((s) => normalizeMediaUrl(s)).filter((u) => u && !u.endsWith("...")).slice(0, 5)
           : [];
-
         const heroUrl = normalizeMediaUrl(coverPhotoRaw) || galleryUrls[0] || "";
         if (heroUrl) {
           document.documentElement.style.setProperty("--cover-bg", `url("${heroUrl.replace(/"/g, "%22")}")`);
@@ -1516,29 +1450,17 @@
         if (galleryUrls.length > 0) renderGallery(galleryUrls);
 
         const musicMap = {
-          "menikahimu": "menikahimu.mp3",
-          "menuabersama": "menua-bersama.mp3",
-          "sampaijadidebu": "sampai-jadi-debu.mp3",
-          "aminpalingserius": "amin-paling-serius.mp3",
-          "tulangdannadi": "tulang-dan-nadi.mp3",
-          "masaininantidanmasaindahlainnya": "masa-ini-nanti-dan-masa-indah-lainnya.mp3",
-          "muara": "muara.mp3",
-          "marryyou": "marry-you.mp3",
-          "beautifulinwhite": "beautiful-in-white.mp3",
-          "birdscallyourname": "birds-call-your-name.mp3",
-          "iwannagrowoldwithyou": "i-wanna-grow-old-with-you.mp3",
-          "jalaringtresna": "jalaring-tresna.mp3",
-          "kabagyan": "kabagyan.mp3",
-          "pujaningsih": "pujaningsih.mp3",
-          "dayasmara": "dayasmara.mp3"
+          "menikahimu": "menikahimu.mp3", "menuabersama": "menua-bersama.mp3", "sampaijadidebu": "sampai-jadi-debu.mp3",
+          "aminpalingserius": "amin-paling-serius.mp3", "tulangdannadi": "tulang-dan-nadi.mp3",
+          "masaininantidanmasaindahlainnya": "masa-ini-nanti-dan-masa-indah-lainnya.mp3", "muara": "muara.mp3",
+          "marryyou": "marry-you.mp3", "beautifulinwhite": "beautiful-in-white.mp3", "birdscallyourname": "birds-call-your-name.mp3",
+          "iwannagrowoldwithyou": "i-wanna-grow-old-with-you.mp3", "jalaringtresna": "jalaring-tresna.mp3",
+          "kabagyan": "kabagyan.mp3", "pujaningsih": "pujaningsih.mp3", "dayasmara": "dayasmara.mp3"
         };
-
         const musicRaw = pickByHeader([/musiklatarbelakang/, /musik/, /lagu/], 6, { allowUrl: true });
         if (musicRaw && audio) {
-          const mKey = slugify(musicRaw);
-          const mappedFile = musicMap[mKey] || musicRaw;
-          const isDirectAudio = isUrlLike(mappedFile) || /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(mappedFile);
-          if (isDirectAudio) audio.src = normalizeAudioUrl(mappedFile);
+          const mappedFile = musicMap[slugify(musicRaw)] || musicRaw;
+          if (isUrlLike(mappedFile) || /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(mappedFile)) audio.src = normalizeAudioUrl(mappedFile);
           syncMusicUI();
         }
 
@@ -1553,12 +1475,7 @@
       finally { finishHydration(); }
     }
 
-    if (audio) {
-      audio.addEventListener("error", () => {
-        isPlaying = false;
-        syncMusicUI();
-      });
-    }
+    if (audio) audio.addEventListener("error", () => { isPlaying = false; syncMusicUI(); });
     document.querySelectorAll("img").forEach((img) => {
       img.addEventListener("error", () => { img.style.background = "rgba(0,0,0,0.06)"; });
     });

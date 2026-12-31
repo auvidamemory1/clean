@@ -304,28 +304,7 @@
       background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.55) 0%, transparent 62%), var(--soft-box);
       background-size: 100% 100%, 100% 100%;
     }
-    #sec-gallery .gallery-corner-decor {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      pointer-events: none;
-      z-index: 1;
-      /* Dituakan warnanya & mengikuti tema aktif + goyang pelan */
-      filter: var(--corner-tint, var(--wreath-tint));
-      mix-blend-mode: multiply;
-      opacity: 0.9;
-      transform-origin: center center;
-      animation: cornerSwaySlow 6.5s ease-in-out infinite;
-      will-change: transform;
-    }
-    @keyframes cornerSwaySlow {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-      25%      { transform: translate3d(3px, -4px, 0) scale(1.015) rotate(0.6deg); }
-      50%      { transform: translate3d(0, -6px, 0) scale(1.02) rotate(0deg); }
-      75%      { transform: translate3d(-3px, -4px, 0) scale(1.015) rotate(-0.6deg); }
-    }
+
     #sec-gallery > h2,
     #sec-gallery > .collage {
       position: relative;
@@ -504,16 +483,16 @@
     .greet { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 24px; position: relative; z-index: 5; }
     .couple-row { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 18px; position: relative; z-index: 5; }
 
-    /* Bingkai oval penuh di belakang bingkai baroque agar tepian tidak menutupi ukiran */
+    /* Bingkai oval penuh pas di dalam bingkai baroque tanpa celah background di bawah */
     .oval-frame-wrap { position: relative; width: 244px; height: 318px; display: grid; place-items: center; flex: 0 0 318px; z-index: 2; }
     .oval-photo {
-      width: 128px; height: 192px; border-radius: 50%; overflow: hidden; background: var(--paper);
+      width: 176px; height: 248px; border-radius: 50%; overflow: hidden; background: var(--paper);
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-      position: relative; z-index: 1; margin-top: 0;
+      position: relative; z-index: 1; margin-top: 2px;
     }
     .oval-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block; }
     .oval-wreath {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 4;
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; pointer-events: none; z-index: 4;
       filter: var(--wreath-tint, var(--wreath-filter));
       mix-blend-mode: multiply;
     }
@@ -545,7 +524,7 @@
     .story-item h4 { font-size: 28px; color: var(--accent-dark); margin-bottom: 4px; }
 
     .collage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; position: relative; z-index: 5; }
-    .collage .gallery-item { border: 2.5px solid #ffffff; border-radius: 6px; overflow: hidden; background: var(--paper); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14); }
+    .collage .gallery-item { border: 2.5px solid var(--accent-dark); border-radius: 6px; overflow: hidden; background: var(--paper); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18); }
     .collage .gallery-item img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .collage:not(.diamond-layout) .gallery-item { aspect-ratio: 9 / 16; max-height: 240px; }
     .collage:not(.diamond-layout) .gallery-item.span-full { grid-column: span 2; aspect-ratio: 16 / 9; max-height: 210px; }
@@ -760,7 +739,6 @@
     </section>
 
     <section id="sec-gallery" class="bg-wine-velvet">
-      <img class="gallery-corner-decor" id="galleryCornerDecor" src="gallery-corners.png" alt="" aria-hidden="true" />
       <h2 class="title script anim-rise">Gallery</h2>
       <div class="collage diamond-layout" id="collageGrid"></div>
     </section>

@@ -67,6 +67,7 @@
       --pattern-size: 24px 24px; --radius-card: 16px;
       --frame-ring: inset 0 0 0 1px rgba(158, 171, 109, 0.35);
       --wreath-filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+      --gallery-bg: url("bg-gallery-hijau.jpg"), url("bg-gallery.jpg");
     }
 
     :root[data-theme="pink"], body[data-theme="pink"] {
@@ -288,6 +289,32 @@
       background-color: var(--page-bg);
       background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.55) 0%, transparent 62%), var(--soft-box);
     }
+    #sec-gallery.bg-wine-velvet {
+      background-color: var(--page-bg);
+      background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, var(--accent-soft) 50%, rgba(255, 255, 255, 0.28) 100%),
+        var(--gallery-bg, url("bg-gallery.jpg")),
+        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.22) 0, transparent 28%),
+        radial-gradient(circle at 88% 90%, rgba(255, 255, 255, 0.18) 0, transparent 30%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.09) 0px, rgba(255, 255, 255, 0.09) 1px, rgba(0, 0, 0, 0.05) 1px, rgba(0, 0, 0, 0.05) 3px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.09) 0px, rgba(255, 255, 255, 0.09) 1px, rgba(0, 0, 0, 0.05) 1px, rgba(0, 0, 0, 0.05) 3px),
+        linear-gradient(180deg, var(--accent-soft) 0%, var(--page-bg) 52%, var(--accent-soft) 100%);
+      background-size: cover, cover, 100% 100%, 100% 100%, 4px 4px, 4px 4px, 100% 100%;
+      background-position: center, center, 0 0, 0 0, 0 0, 0 0, 0 0;
+    }
+    #sec-gallery.bg-wine-velvet::before {
+      content: "📷     ✦\A\A\A\A\A\A\A\A\A\A\A\A\A\A\A✿         🎀";
+      white-space: pre;
+      position: absolute;
+      inset: 14px 16px;
+      font-size: 18px;
+      line-height: 1.5;
+      letter-spacing: 8px;
+      color: var(--accent-dark);
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 1;
+    }
     .bg-forest-velvet {
       background-color: var(--card);
       background-image:
@@ -457,12 +484,12 @@
     .greet { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 24px; position: relative; z-index: 5; }
     .couple-row { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 18px; position: relative; z-index: 5; }
 
-    /* Bingkai oval ketat di dalam area dalam bingkai baroque */
+    /* Bingkai oval penuh di dalam area dalam bingkai baroque */
     .oval-frame-wrap { position: relative; width: 244px; height: 318px; display: grid; place-items: center; flex: 0 0 318px; z-index: 2; }
     .oval-photo {
-      width: 134px; height: 196px; border-radius: 50%; overflow: hidden; background: var(--paper);
+      width: 146px; height: 218px; border-radius: 50%; overflow: hidden; background: var(--paper);
       box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.72), 0 10px 22px rgba(0, 0, 0, 0.14);
-      position: relative; z-index: 1; margin-top: 8px;
+      position: relative; z-index: 1; margin-top: 2px;
     }
     .oval-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block; }
     .oval-wreath {
@@ -532,6 +559,10 @@
   <script>
     if (window.__INITIAL_THEME__) {
       document.body.setAttribute("data-theme", window.__INITIAL_THEME__);
+      document.documentElement.style.setProperty(
+        "--gallery-bg",
+        `url("bg-gallery-${window.__INITIAL_THEME__}.jpg"), url("bg-gallery.jpg")`
+      );
     }
   </script>
   <div class="micro-flowers-layer" aria-hidden="true">
@@ -1100,6 +1131,7 @@
       if (!chosen) return;
       document.documentElement.setAttribute("data-theme", chosen);
       document.body.setAttribute("data-theme", chosen);
+      document.documentElement.style.setProperty("--gallery-bg", `url("bg-gallery-${chosen}.jpg"), url("bg-gallery.jpg")`);
       try {
         localStorage.setItem("wedding_theme_" + (lookupKey || "default"), chosen);
         localStorage.setItem("wedding_last_theme", chosen);

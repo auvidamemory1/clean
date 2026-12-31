@@ -312,10 +312,19 @@
       object-fit: fill;
       pointer-events: none;
       z-index: 1;
-      /* Dituakan warnanya & mengikuti tema aktif */
+      /* Dituakan warnanya & mengikuti tema aktif + goyang pelan */
       filter: var(--corner-tint, var(--wreath-tint));
       mix-blend-mode: multiply;
       opacity: 0.9;
+      transform-origin: center center;
+      animation: cornerSwaySlow 6.5s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes cornerSwaySlow {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+      25%      { transform: translate3d(3px, -4px, 0) scale(1.015) rotate(0.6deg); }
+      50%      { transform: translate3d(0, -6px, 0) scale(1.02) rotate(0deg); }
+      75%      { transform: translate3d(-3px, -4px, 0) scale(1.015) rotate(-0.6deg); }
     }
     #sec-gallery > h2,
     #sec-gallery > .collage {
@@ -495,16 +504,16 @@
     .greet { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 24px; position: relative; z-index: 5; }
     .couple-row { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 18px; position: relative; z-index: 5; }
 
-    /* Bingkai oval penuh di dalam area dalam bingkai baroque */
+    /* Bingkai oval penuh di belakang bingkai baroque agar tepian tidak menutupi ukiran */
     .oval-frame-wrap { position: relative; width: 244px; height: 318px; display: grid; place-items: center; flex: 0 0 318px; z-index: 2; }
     .oval-photo {
-      width: 146px; height: 218px; border-radius: 50%; overflow: hidden; background: var(--paper);
-      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.72), 0 10px 22px rgba(0, 0, 0, 0.14);
-      position: relative; z-index: 1; margin-top: 2px;
+      width: 128px; height: 192px; border-radius: 50%; overflow: hidden; background: var(--paper);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+      position: relative; z-index: 1; margin-top: 0;
     }
     .oval-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block; }
     .oval-wreath {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 3;
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; z-index: 4;
       filter: var(--wreath-tint, var(--wreath-filter));
       mix-blend-mode: multiply;
     }

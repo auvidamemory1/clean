@@ -480,18 +480,14 @@
 
     .anim-rise, .anim-down, .anim-left, .anim-right, .anim-zoom, .anim-back {
       opacity: 0;
-      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+      transition: transform 1.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.35s ease;
       will-change: transform, opacity;
     }
-    .anim-rise { transform: translate3d(0, 38px, 0); }
-    .anim-down { transform: translate3d(0, -38px, 0); }
-    .anim-left { transform: translate3d(-44px, 0, 0); }
-    .anim-right { transform: translate3d(44px, 0, 0); }
-    .anim-zoom { transform: translate3d(0, 14px, 0) scale(0.86); }
-    .anim-back { transform: translate3d(0, -14px, 0) scale(1.14); }
+    .anim-rise, .anim-left, .anim-zoom { transform: scale(0.88); }
+    .anim-down, .anim-right, .anim-back { transform: scale(1.12); }
     .anim-rise.in, .anim-down.in, .anim-left.in, .anim-right.in, .anim-zoom.in, .anim-back.in {
       opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: scale(1);
     }
 
     .verse-wrap { position: relative; z-index: 5; margin-top: 10px; padding: 0 2px; }
@@ -555,9 +551,9 @@
     .couple-row.reverse { flex-direction: column; text-align: center; }
     .oval-photo {
       position: relative;
-      width: 186px;
-      height: 244px;
-      flex: 0 0 186px;
+      width: 196px;
+      height: 264px;
+      flex: 0 0 196px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -565,15 +561,15 @@
     .oval-photo::after {
       content: "";
       position: absolute;
-      inset: 0;
-      background: url("frame-floral.png") center / contain no-repeat;
+      inset: -14px;
+      background: url("frame-floral.png") center / 100% 100% no-repeat;
       filter: var(--floral-filter);
       pointer-events: none;
       z-index: 3;
     }
     .oval-photo img {
-      width: 118px;
-      height: 162px;
+      width: 168px;
+      height: 224px;
       object-fit: cover;
       object-position: center 12%;
       border-radius: 50%;

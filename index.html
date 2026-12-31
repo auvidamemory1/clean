@@ -203,7 +203,6 @@
     .script { font-family: "Alex Brush", cursive; font-weight: 400; }
     .muted { color: var(--muted); font-size: 13px; line-height: 1.65; }
 
-    /* Tekstur gorden & velvet lembut mengikuti warna tema otomatis */
     .bg-curtain {
       background-color: var(--bg);
       background-image:
@@ -320,6 +319,7 @@
       display: grid;
       place-items: center;
       font-size: 30px;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
     .loader-flowers {
       display: inline-block;
@@ -330,7 +330,7 @@
       0%, 100% { transform: scale(0.92) rotate(-4deg); opacity: 0.65; }
       50%      { transform: scale(1.1) rotate(4deg); opacity: 1; }
     }
-    .preloader.hide { display: none; }
+    .preloader.hide { opacity: 0; visibility: hidden; pointer-events: none; display: none; }
 
     .cover {
       position: fixed;
@@ -565,7 +565,6 @@
     .story-item { background: var(--paper); border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; padding: 14px 16px; margin-bottom: 12px; position: relative; z-index: 5; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
     .story-item h4 { font-size: 28px; color: var(--accent-dark); margin-bottom: 4px; }
 
-    /* Galeri 5 foto diamond/salib: tengah paling besar, lainnya mendekati rasio 9:16 */
     .collage {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -901,7 +900,9 @@
       if (preloader) preloader.classList.add("hide");
     };
 
-    setTimeout(finishHydration, 8000);
+    window.addEventListener("DOMContentLoaded", () => setTimeout(finishHydration, 400));
+    window.addEventListener("load", finishHydration);
+    setTimeout(finishHydration, 1500);
 
     function parseInvitationParams() {
       const rawSearch = (location.search || "").replace(/^\?/, "");
@@ -1317,7 +1318,7 @@
       const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?sheet=${encodeURIComponent(SHEET_NAME)}&tqx=out:json&_=${Date.now()}`;
       try {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 8000);
+        const timer = setTimeout(() => controller.abort(), 3500);
         const resp = await fetch(url, { signal: controller.signal });
         clearTimeout(timer);
         const rawText = await resp.text();
@@ -1554,4 +1555,15 @@
 
     if (audio) {
       audio.addEventListener("error", () => {
-        
+        isPlaying = false;
+        syncMusicUI();
+      });
+    }
+    document.querySelectorAll("img").forEach((img) => {
+      img.addEventListener("error", () => { img.style.background = "rgba(0,0,0,0.06)"; });
+    });
+
+    loadSheetData();
+  </script>
+</body>
+</html>

@@ -4,6 +4,47 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Wedding Of Hye-yoon &amp; Woo-seok</title>
+  <script>
+    (function () {
+      const ALL_THEMES = {
+        "hijau": "hijau", "sage": "hijau", "forest": "hijau", "emerald": "hijau", "olive": "hijau", "zaitun": "hijau", "lumut": "hijau", "hijauzaitun": "hijau", "sageamplop": "hijau",
+        "pink": "pink", "rose": "pink", "merahmuda": "pink", "dustyrose": "pink", "roseamplop": "pink",
+        "coklat": "coklat", "cokelat": "coklat", "brown": "coklat",
+        "birumuda": "birumuda", "sky": "birumuda", "birulangit": "birumuda",
+        "birutua": "birutua", "slate": "birutua", "navy": "birutua", "birukeabuan": "birutua", "biru": "birutua", "slateamplop": "birutua",
+        "kuning": "kuning", "yellow": "kuning", "gold": "kuning", "emas": "kuning",
+        "ungu": "ungu", "lavender": "ungu", "ungumuda": "ungu",
+        "abu": "abu", "abuabu": "abu", "grey": "abu", "gray": "abu",
+        "merah": "merah", "burgundy": "merah", "maroon": "merah", "merahanggur": "merah",
+        "cream": "cream", "krem": "cream"
+      };
+      const slugify = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "").trim();
+      const resolveTheme = (raw) => {
+        const clean = slugify(raw || "");
+        if (!clean) return "";
+        if (ALL_THEMES[clean]) return ALL_THEMES[clean];
+        for (const [k, v] of Object.entries(ALL_THEMES)) {
+          if (clean.includes(k)) return v;
+        }
+        return "";
+      };
+      const rawSearch = (location.search || "").replace(/^\?/, "");
+      let slug = "";
+      if (rawSearch.toLowerCase().startsWith("wedding=")) {
+        slug = decodeURIComponent((rawSearch.slice("wedding=".length).split("=")[0] || "").replace(/\+/g, " ")).trim();
+      }
+      const sp = new URLSearchParams(location.search);
+      if (!slug) slug = (sp.get("wedding") || sp.get("id") || sp.get("pesanan") || sp.get("order") || "").trim();
+      const temaParam = (sp.get("tema") || "").trim();
+      let cachedTheme = "";
+      try {
+        cachedTheme = localStorage.getItem("wedding_theme_" + slugify(slug || "hye-yoon-dan-woo-seok")) || localStorage.getItem("wedding_last_theme") || "";
+      } catch (_) {}
+      const chosen = resolveTheme(temaParam) || resolveTheme(cachedTheme) || "hijau";
+      document.documentElement.setAttribute("data-theme", chosen);
+      window.__INITIAL_THEME__ = chosen;
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -286,7 +327,7 @@
     }
 
     .preloader {
-      position: fixed; inset: 0; z-index: 95; background: #ffffff; color: var(--accent);
+      position: fixed; inset: 0; z-index: 95; background: var(--frame-bg); color: var(--accent);
       display: grid; place-items: center; font-size: 30px; transition: opacity 0.35s ease, visibility 0.35s ease;
     }
     .loader-flowers { display: inline-block; letter-spacing: 6px; animation: flowerPulse 1.35s ease-in-out infinite; }
@@ -380,13 +421,14 @@
     .env-pocket .tassel { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 16px; height: 52px; border-radius: 999px; background: linear-gradient(180deg, var(--gold) 0%, var(--accent) 55%, var(--accent-dark) 100%); }
     .env-seal-mini { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 34px; height: 34px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--gold); color: var(--accent-dark); font-size: 13px; display: grid; place-items: center; z-index: 5; }
 
+    /* Kontrol musik: tanpa kuning emoji, SVG monochrome mengikuti warna tema */
     .player-bar { margin-top: 22px; text-align: center; position: relative; z-index: 5; }
     .player-controls { display: flex; justify-content: center; align-items: center; gap: 18px; }
     .player-controls button {
       width: 44px; height: 38px; border-radius: 10px;
       border: 1.5px solid var(--btn-border);
       background: #ffffff; color: var(--accent-dark);
-      font-size: 15px; cursor: pointer; display: grid; place-items: center;
+      cursor: pointer; display: grid; place-items: center;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
       transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
@@ -394,6 +436,7 @@
       background: var(--btn-grad); color: var(--accent-ink); border-color: var(--btn-border);
       box-shadow: var(--btn-shadow);
     }
+    .icon-svg { width: 16px; height: 16px; display: block; fill: currentColor; }
 
     .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0 6px; }
     .cd div { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 4px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.04); }
@@ -404,10 +447,12 @@
     .greet { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 24px; position: relative; z-index: 5; }
     .couple-row { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; margin-bottom: 18px; position: relative; z-index: 5; }
 
+    /* Bingkai oval ketat di dalam area dalam bingkai baroque */
     .oval-frame-wrap { position: relative; width: 244px; height: 318px; display: grid; place-items: center; flex: 0 0 318px; z-index: 2; }
     .oval-photo {
-      width: 150px; height: 218px; border-radius: 50%; overflow: hidden; background: var(--paper);
-      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.72), 0 10px 22px rgba(0, 0, 0, 0.14); position: relative; z-index: 1;
+      width: 134px; height: 196px; border-radius: 50%; overflow: hidden; background: var(--paper);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.72), 0 10px 22px rgba(0, 0, 0, 0.14);
+      position: relative; z-index: 1; margin-top: 8px;
     }
     .oval-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block; }
     .oval-wreath {
@@ -465,13 +510,18 @@
     .music-btn {
       position: fixed; right: max(14px, calc(50% - 216px)); bottom: 58px; z-index: 70;
       border: 1.5px solid var(--btn-border); border-radius: 999px; background: #ffffff;
-      color: var(--accent-dark); padding: 9px 14px; font-size: 12px; font-weight: 600;
+      color: var(--accent-dark); width: 44px; height: 44px; display: grid; place-items: center;
       cursor: pointer; box-shadow: 0 6px 14px rgba(0,0,0,0.15);
     }
     .music-btn.is-active { background: var(--btn-grad); color: var(--accent-ink); box-shadow: var(--btn-shadow); }
   </style>
 </head>
 <body data-theme="hijau" class="hydrating">
+  <script>
+    if (window.__INITIAL_THEME__) {
+      document.body.setAttribute("data-theme", window.__INITIAL_THEME__);
+    }
+  </script>
   <div class="micro-flowers-layer" aria-hidden="true">
     <div class="m-flower" style="top:8%; left:10%; --fdur:8.5s; --driftX:16px;">✿</div>
     <div class="m-flower" style="top:18%; right:12%; --fdur:10.2s; --driftX:-18px;">❀</div>
@@ -531,9 +581,15 @@
 
         <div class="player-bar anim-down">
           <div class="player-controls">
-            <button type="button" id="prevMusic" aria-label="Restart">⏮</button>
-            <button type="button" id="toggleMusic" class="is-active" aria-label="Play/Pause">⏸</button>
-            <button type="button" id="loopMusic" class="is-active" aria-label="Loop">🔁</button>
+            <button type="button" id="prevMusic" aria-label="Restart">
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M6 5h2v14H6zm3.5 7 9.5 7V5z"/></svg>
+            </button>
+            <button type="button" id="toggleMusic" class="is-active" aria-label="Play/Pause">
+              <svg class="icon-svg" id="toggleMusicIcon" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+            </button>
+            <button type="button" id="loopMusic" class="is-active" aria-label="Loop">
+              <svg class="icon-svg" viewBox="0 0 24 24"><path d="M17 17H7v-3l-4 4 4 4v-3h12v-6h-2v4zM7 7h10v3l4-4-4-4v3H5v6h2V7z"/></svg>
+            </button>
           </div>
         </div>
 
@@ -701,7 +757,9 @@
     </footer>
   </div>
 
-  <button class="music-btn" id="musicBtn" type="button" aria-label="Putar atau jeda musik">♪</button>
+  <button class="music-btn is-active" id="musicBtn" type="button" aria-label="Putar atau jeda musik">
+    <svg class="icon-svg" id="floatMusicIcon" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+  </button>
   <nav class="nav">
     <a href="#sec-verse">Verse</a>
     <a href="#sec-couple">Couple</a>
@@ -732,9 +790,7 @@
       if (preloader) preloader.classList.add("hide");
     };
 
-    window.addEventListener("DOMContentLoaded", () => setTimeout(finishHydration, 400));
-    window.addEventListener("load", finishHydration);
-    setTimeout(finishHydration, 1500);
+    setTimeout(finishHydration, 2200);
 
     function parseInvitationParams() {
       const rawSearch = (location.search || "").replace(/^\?/, "");
@@ -894,17 +950,18 @@
     const audio = document.getElementById("bgMusic");
     const musicBtn = document.getElementById("musicBtn"), toggleMusicBtn = document.getElementById("toggleMusic");
     const prevMusicBtn = document.getElementById("prevMusic"), loopMusicBtn = document.getElementById("loopMusic");
+    const toggleMusicIcon = document.getElementById("toggleMusicIcon"), floatMusicIcon = document.getElementById("floatMusicIcon");
     let isPlaying = false;
 
+    const PAUSE_PATH = "M6 5h4v14H6zm8 0h4v14h-4z";
+    const PLAY_PATH = "M8 5v14l11-7z";
+
     function syncMusicUI() {
-      if (toggleMusicBtn) {
-        toggleMusicBtn.textContent = isPlaying ? "⏸" : "▶";
-        toggleMusicBtn.classList.toggle("is-active", isPlaying);
-      }
-      if (musicBtn) {
-        musicBtn.textContent = isPlaying ? "⏸" : "♪";
-        musicBtn.classList.toggle("is-active", isPlaying);
-      }
+      const d = isPlaying ? PAUSE_PATH : PLAY_PATH;
+      if (toggleMusicIcon) toggleMusicIcon.innerHTML = `<path d="${d}"/>`;
+      if (floatMusicIcon) floatMusicIcon.innerHTML = `<path d="${d}"/>`;
+      if (toggleMusicBtn) toggleMusicBtn.classList.toggle("is-active", isPlaying);
+      if (musicBtn) musicBtn.classList.toggle("is-active", isPlaying);
       if (loopMusicBtn && audio) {
         loopMusicBtn.classList.toggle("is-active", Boolean(audio.loop));
       }
@@ -1031,6 +1088,10 @@
       if (!chosen) return;
       document.documentElement.setAttribute("data-theme", chosen);
       document.body.setAttribute("data-theme", chosen);
+      try {
+        localStorage.setItem("wedding_theme_" + (lookupKey || "default"), chosen);
+        localStorage.setItem("wedding_last_theme", chosen);
+      } catch (_) {}
     }
     if (themeOverride) applyThemeByName(themeOverride);
 
